@@ -29,7 +29,8 @@ Marketing site for True Heartland Consulting, with an assessment tool today and 
 - `npm start` serve the production build
 - `npm run typegen` regenerate `sanity/extract.json` and `sanity/types.ts` after any schema or query change; CI fails if they are stale
 - Node 22.12 or newer is required (see `.nvmrc`)
-- Not yet added: `npm test` (unit tests) and `npm run test:e2e` (browser smoke tests)
+- `npm test` run the assessment scoring tests (`lib/assessment/scoring.test.ts`, Node's built-in runner)
+- Not yet added: `npm run test:e2e` (browser smoke tests)
 
 ## Rules
 - Never push to `main`. Work on `feat/`, `fix/`, or `model/` branches and open a pull request.

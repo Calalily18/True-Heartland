@@ -40,7 +40,10 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Assessment scoring tests
+        run: npm test
+
       - name: Build
         run: npm run build
 
-      # Add `npm test` and `npm run test:e2e` steps here once those scripts exist.
+      # Add an `npm run test:e2e` step here once browser smoke tests exist.
