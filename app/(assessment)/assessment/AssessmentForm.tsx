@@ -154,7 +154,8 @@ export function AssessmentForm({ questions, contactNote, turnstileSiteKey, intro
       if (x.kind === "contact" || !shown(x, answers)) continue;
       const v = answers[x.ref];
       if (x.kind === "number") { const n = toNumber(v); if (n !== undefined) payload[x.ref] = n; }
-      else if (v !== undefined && typeof v !== "string") payload[x.ref] = v;
+      // "na" (Not applicable) is the only text answer a choice can hold; number inputs are handled above.
+      else if (v === "na" || typeof v === "number" || Array.isArray(v)) payload[x.ref] = v;
     }
     try {
       const res = await fetch("/api/assessment/submit", {
