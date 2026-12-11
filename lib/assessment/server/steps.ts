@@ -42,7 +42,7 @@ async function createClickupTask(saved: Saved) {
 async function perform(step: Step, row: SubmissionRow) {
   const contact: Contact = { name: row.name, company: row.company, phone: row.phone, email: row.email };
   const saved: Saved = { contact, result: row.result, link: resultLink(row.token) };
-  if (step === "email_prospect") return sendMail(prospectEmail(saved, env.gmail().bookingUrl));
+  if (step === "email_prospect") return sendMail(prospectEmail(saved, env.gmail().bookingUrl, content.result.prospectSubject));
   if (step === "notify_team") return sendMail(teamEmail(saved, env.gmail().team, content.email.subject));
   return createClickupTask(saved);
 }

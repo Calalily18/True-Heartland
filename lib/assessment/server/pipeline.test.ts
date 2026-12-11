@@ -8,7 +8,7 @@ import { clickupTask, prospectEmail, teamEmail, type Saved } from "./messages.ts
 import { publicResult } from "./publicResult.ts";
 
 const qs: Question[] = JSON.parse(readFileSync(new URL("../questions.json", import.meta.url), "utf8"));
-const content: Content & { email: { subject: string } } =
+const content: Content & { email: { subject: string }; result: { prospectSubject: string } } =
   JSON.parse(readFileSync(new URL("../content.json", import.meta.url), "utf8"));
 
 const contact = { name: "Test Person", company: "Example Test Co", phone: "1 (555) 010-0199", email: "Test@Example.com" };
@@ -62,6 +62,12 @@ test("bad answers are rejected: unknown refs, out-of-range options, N/A where no
   assert.ok(parseSubmission(qs, body({ ...withDollars(), [na.ref]: "na" })).ok);
 });
 
+test("the roles question takes several answers", () => {
+  const p = parseSubmission(qs, body({ ...withDollars(), team_roles: [3, 1, 1] }));
+  assert.ok(p.ok && JSON.stringify(p.answers.team_roles) === "[1,3]");
+  assert.equal(parseSubmission(qs, body({ ...withDollars(), team_roles: 1 })).ok, false);
+});
+
 test("answers to hidden questions are dropped", () => {
   const hidden = qs.find((q) => q.showIf && q.kind === "choice")!;
   const a = fullAnswers();
@@ -91,8 +97,9 @@ test("evaluate fills in labels and a value range", () => {
 
 test("the prospect email carries score, tier and priorities, and no dollar figures", () => {
   const s = saved();
-  const m = prospectEmail(s, "https://calendar.example.test/book");
+  const m = prospectEmail(s, "https://calendar.example.test/book", content.result.prospectSubject);
   assert.deepEqual(m.to, ["test@example.com"]);
+  assert.equal(m.subject, "Your Heartland Readiness Assessment results");
   assert.match(m.text, new RegExp(`${s.result.score} out of 100`));
   assert.ok(m.text.includes(s.result.tierName) && m.text.includes(s.result.priorities.list[0].category));
   assert.ok(!DOLLARS.test(m.text.replace(s.result.revenueRange ?? "", "")), m.text);
@@ -122,7 +129,7 @@ test("emails escape what people type", () => {
   const s = saved();
   s.contact.company = `<script>alert("x")</script>`;
   s.contact.name = "<b>Bob</b>";
-  for (const m of [prospectEmail(s, ""), teamEmail(s, ["t@example.test"], content.email.subject)]) {
+  for (const m of [prospectEmail(s, "", "Subject"), teamEmail(s, ["t@example.test"], content.email.subject)]) {
     assert.ok(!m.html.includes("<script>") && !m.html.includes("<b>Bob"));
   }
 });

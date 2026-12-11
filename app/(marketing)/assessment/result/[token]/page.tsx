@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import content from "@/lib/assessment/content.json";
 import { db } from "@/lib/assessment/server/db";
 import type { Evaluation } from "@/lib/assessment/server/evaluate";
 import { money } from "@/lib/assessment/server/messages";
@@ -8,11 +9,12 @@ import { publicResult } from "@/lib/assessment/server/publicResult";
 
 // A private link: never indexed, never cached.
 export const metadata: Metadata = {
-  title: "Your Heartland Readiness results",
+  title: "Your Heartland Readiness Assessment results",
   robots: { index: false, follow: false },
 };
 
 const TOKEN = /^[A-Za-z0-9_-]{22,64}$/;
+const words = content.result;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const range = ([lo, hi]: [number, number]) => `${money(lo)} to ${money(hi)}`;
 
@@ -46,19 +48,20 @@ async function Result({ params }: { params: Promise<{ token: string }> }) {
 
         {r.value.shown && (
           <>
-            <h2>Ballpark value</h2>
+            <h2>{words.valueHeading}</h2>
+            <p>{words.valueIntro}</p>
             <dl className="result-value">
-              <dt>Estimated value today</dt><dd>{range([r.value.todayLow, r.value.todayHigh])}</dd>
-              <dt>Value with the readiness gaps closed</dt><dd>{range([r.value.closedLow, r.value.closedHigh])}</dd>
+              <dt>{words.todayLabel}</dt><dd>{range([r.value.todayLow, r.value.todayHigh])}</dd>
+              <dt>{words.closedLabel}</dt><dd>{range([r.value.closedLow, r.value.closedHigh])}</dd>
               {r.value.afterDebt && (<><dt>After paying off business debt</dt><dd>{range(r.value.afterDebt)}</dd></>)}
               {r.value.realEstateLine != null && (<><dt>Real estate (your figure)</dt><dd>{money(r.value.realEstateLine)}</dd></>)}
               {r.value.withRealEstate && (<><dt>Business plus real estate</dt><dd>{range(r.value.withRealEstate)}</dd></>)}
             </dl>
             {r.value.hasGap && (
-              <p>The difference is your Readiness Gap. Working out how to close it is what the Growth &amp; Readiness Session is for.</p>
+              <p>{words.gapLine}</p>
             )}
             {r.value.notes.map((n) => <p key={n} className="result-note">{n}</p>)}
-            <p className="result-note">A planning estimate, not an appraisal.</p>
+            <p className="result-note">{words.disclaimer}</p>
           </>
         )}
 

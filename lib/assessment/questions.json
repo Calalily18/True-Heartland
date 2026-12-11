@@ -201,7 +201,7 @@
   "n": 7,
   "ref": "team_roles",
   "text": "Which of these roles exist in the business today? Select all that apply.",
-  "kind": "choice",
+  "kind": "multi",
   "scored": false,
   "category": null,
   "axis": "none",

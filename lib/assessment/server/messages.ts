@@ -36,7 +36,7 @@ function prioritiesHtml(r: Evaluation): string {
 }
 
 /** To the prospect: score, tier, description and top priorities. No value figures. */
-export function prospectEmail(s: Saved, bookingUrl: string): Email {
+export function prospectEmail(s: Saved, bookingUrl: string, subject: string): Email {
   const r = s.result;
   const first = s.contact.name.split(/\s+/)[0];
   const book = bookingUrl
@@ -75,7 +75,7 @@ export function prospectEmail(s: Saved, bookingUrl: string): Email {
       : `<p>Reply to this email if you'd like to talk through what to tackle first.</p>`,
     `<p style="margin-top:24px">True Heartland Consulting</p>`,
   ]);
-  return { to: [s.contact.email], subject: "Your Heartland Readiness results", text, html };
+  return { to: [s.contact.email], subject, text, html };
 }
 
 /** Team-only lines about the ballpark value. Includes the revenue-based figure only when the cross-check note fires. */
