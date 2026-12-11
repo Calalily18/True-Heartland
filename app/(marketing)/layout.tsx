@@ -22,9 +22,12 @@ export default async function MarketingLayout({ children }: { children: React.Re
   // "True Heartland Consulting" shows its last word in the accent color.
   const nameWords = siteName.split(" ");
   const lastWord = nameWords.length > 1 ? nameWords.pop() : null;
+  // The Coming Soon page carries its own logo, and every menu link would redirect to the assessment.
+  const comingSoon = Boolean(settings?.comingSoon?.enabled);
 
   return (
     <>
+      {!comingSoon && (
       <header className="site">
         <nav className="wrap site-nav" aria-label="Main">
           <Link href="/" className="brand">
@@ -44,6 +47,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
           </ul>
         </nav>
       </header>
+      )}
       <main id="main">{children}</main>
       <footer className="site-foot">
         <div className="wrap foot-inner">

@@ -591,6 +591,12 @@ export type SiteSettings = {
   headerCta?: CallToAction;
   contactEmail?: string;
   footerText?: string;
+  comingSoon?: {
+    enabled?: boolean;
+    heading?: string;
+    message?: string;
+    cta?: CallToAction;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -739,7 +745,7 @@ export type AllSanitySchemaTypes =
 
 // Source: sanity/lib/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{    title,    description,    navigation[]{ _key, label, href },    headerCta,    contactEmail,    footerText  }
+// Query: *[_id == "siteSettings"][0]{    title,    description,    navigation[]{ _key, label, href },    headerCta,    contactEmail,    footerText,    comingSoon{ enabled, heading, message, cta{ label, href } }  }
 export type SETTINGS_QUERY_RESULT =
   | {
       title: null;
@@ -748,6 +754,7 @@ export type SETTINGS_QUERY_RESULT =
       headerCta: null;
       contactEmail: null;
       footerText: null;
+      comingSoon: null;
     }
   | {
       title: string;
@@ -756,6 +763,7 @@ export type SETTINGS_QUERY_RESULT =
       headerCta: null;
       contactEmail: null;
       footerText: null;
+      comingSoon: null;
     }
   | {
       title: string | null;
@@ -764,6 +772,7 @@ export type SETTINGS_QUERY_RESULT =
       headerCta: null;
       contactEmail: null;
       footerText: null;
+      comingSoon: null;
     }
   | {
       title: string;
@@ -776,6 +785,15 @@ export type SETTINGS_QUERY_RESULT =
       headerCta: CallToAction | null;
       contactEmail: string | null;
       footerText: string | null;
+      comingSoon: {
+        enabled: boolean | null;
+        heading: string | null;
+        message: string | null;
+        cta: {
+          label: string;
+          href: string;
+        } | null;
+      } | null;
     }
   | null;
 
@@ -1271,7 +1289,7 @@ export type POST_SLUGS_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_id == "siteSettings"][0]{\n    title,\n    description,\n    navigation[]{ _key, label, href },\n    headerCta,\n    contactEmail,\n    footerText\n  }\n': SETTINGS_QUERY_RESULT;
+    '\n  *[_id == "siteSettings"][0]{\n    title,\n    description,\n    navigation[]{ _key, label, href },\n    headerCta,\n    contactEmail,\n    footerText,\n    comingSoon{ enabled, heading, message, cta{ label, href } }\n  }\n': SETTINGS_QUERY_RESULT;
     '\n  *[_id == "homePage"][0]{\n    _id,\n    title,\n    seo,\n    sections[]{\n      _key,\n      _type,\n      _type == "hero" => { ... },\n      _type == "statPillars" => { ... },\n      _type == "threeTracks" => { ... },\n      _type == "readinessGap" => { ... },\n      _type == "situations" => { ... },\n      _type == "assessmentPromo" => { ... },\n      _type == "processSteps" => { ... },\n      _type == "approach" => { ... },\n      _type == "fitSection" => { ... },\n      _type == "rhythmSection" => { ... },\n      _type == "aiSection" => { ... },\n      _type == "contactSection" => { ... },\n      _type == "segmentsSection" => {\n        ...,\n        "services": *[_type == "service" && defined(slug.current)] | order(order asc, title asc){\n          _id, title, shortTitle, "slug": slug.current, friction, fix\n        }\n      },\n      _type == "teamSection" => {\n        ...,\n        "members": members[]->{\n          _id, name, role, photo, bio, personalText,\n          personalPhoto{ ..., "dimensions": asset->metadata.dimensions{ width, height } }\n        }\n      },\n      _type == "textSection" => { eyebrow, heading, body },\n      _type == "servicesSection" => {\n        heading,\n        intro,\n        "services": select(\n          count(services) > 0 => services[]->{ _id, title, "slug": slug.current, summary },\n          *[_type == "service" && defined(slug.current)] | order(order asc, title asc){\n            _id, title, "slug": slug.current, summary\n          }\n        )\n      },\n      _type == "ctaSection" => { heading, body, cta }\n    }\n  }\n': HOME_PAGE_QUERY_RESULT;
     '\n  *[_id == "aboutPage"][0]{ _id, title, intro, body, seo }\n': ABOUT_PAGE_QUERY_RESULT;
     '\n  *[_type == "service" && defined(slug.current)] | order(order asc, title asc){\n    _id, title, "slug": slug.current, summary\n  }\n': SERVICES_QUERY_RESULT;
