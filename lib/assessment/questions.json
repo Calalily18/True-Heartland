@@ -1,0 +1,3177 @@
+[
+ {
+  "n": 1,
+  "ref": "owners",
+  "text": "How many owners and outside investors does the company have?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "One owner, no outside investors"
+   },
+   {
+    "text": "One owner, with outside investors"
+   },
+   {
+    "text": "Two owners"
+   },
+   {
+    "text": "Three or more owners"
+   },
+   {
+    "text": "Multiple owners, plus outside investors"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 2,
+  "ref": "industry",
+  "text": "What industry best describes the business?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Professional services & consulting"
+   },
+   {
+    "text": "Healthcare & wellness"
+   },
+   {
+    "text": "Manufacturing & industrial"
+   },
+   {
+    "text": "Retail & e-commerce"
+   },
+   {
+    "text": "Food, beverage & distribution"
+   },
+   {
+    "text": "Construction & trades"
+   },
+   {
+    "text": "Technology & software"
+   },
+   {
+    "text": "Other"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 3,
+  "ref": "model",
+  "text": "Is the business primarily product-based or service-based?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Product-based"
+   },
+   {
+    "text": "Service-based"
+   },
+   {
+    "text": "A mix of both"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 4,
+  "ref": "revenue_range",
+  "text": "Roughly what is annual revenue?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Under $1M"
+   },
+   {
+    "text": "$1M to $2.5M"
+   },
+   {
+    "text": "$2.5M to $5M"
+   },
+   {
+    "text": "$5M to $10M"
+   },
+   {
+    "text": "$10M to $20M"
+   },
+   {
+    "text": "$20M to $30M"
+   },
+   {
+    "text": "$30M to $40M"
+   },
+   {
+    "text": "$40M to $50M"
+   },
+   {
+    "text": "Over $50M"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 5,
+  "ref": "headcount",
+  "text": "How many people work in the business, counting part-time and the owners?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Just me or the owners only"
+   },
+   {
+    "text": "2 to 5"
+   },
+   {
+    "text": "6 to 15"
+   },
+   {
+    "text": "16 to 50"
+   },
+   {
+    "text": "51 to 100"
+   },
+   {
+    "text": "Over 100"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 6,
+  "ref": "years_in_business",
+  "text": "How long has the business been operating?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Under 3 years"
+   },
+   {
+    "text": "3 to 5 years"
+   },
+   {
+    "text": "6 to 10 years"
+   },
+   {
+    "text": "11 to 25 years"
+   },
+   {
+    "text": "Over 25 years"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 7,
+  "ref": "team_roles",
+  "text": "Which of these roles exist in the business today? Select all that apply.",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Owner-operator(s) only"
+   },
+   {
+    "text": "Sales"
+   },
+   {
+    "text": "Marketing"
+   },
+   {
+    "text": "Operations or delivery"
+   },
+   {
+    "text": "Finance or bookkeeping"
+   },
+   {
+    "text": "HR or admin"
+   },
+   {
+    "text": "A management layer, such as department heads or a general manager"
+   },
+   {
+    "text": "Other"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 8,
+  "ref": "two_week",
+  "text": "Could the business run normally for 30 days if you didn't check in at all?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Leadership & Dependency",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Never",
+    "points": 0.0,
+    "priorityLine": "You said the business couldn't run for 30 days without you checking in at all. The business is too owner dependent."
+   },
+   {
+    "text": "Rarely, only for a day or two",
+    "points": 1.0,
+    "priorityLine": "You said the business could only run a day or two without you. Significant change is needed to reduce the business’ dependency on you."
+   },
+   {
+    "text": "Sometimes, if nothing goes wrong",
+    "points": 2.0,
+    "priorityLine": "You said the business can sometimes run for 30 days without you if nothing goes wrong. This is a good sign, but there still is work to do."
+   },
+   {
+    "text": "Usually, with occasional check-ins",
+    "points": 3.0,
+    "priorityLine": "You said the business usually runs for 30 days without you with occasional check-ins. You are getting close to business autonomy which is a core objective."
+   },
+   {
+    "text": "Yes, easily, it runs the same without me",
+    "points": 4.0,
+    "priorityLine": "You said the business runs the same for 30 days without you. This is a great achievement and will allow you to focus on other core business needs. This needs to be maintained at all costs as other business needs are addressed."
+   }
+  ],
+  "multiOwner": {
+   "text": "Could the business run normally for 30 days if the owners didn't check in at all?",
+   "options": {
+    "4": "Yes, easily, it runs the same without us"
+   }
+  }
+ },
+ {
+  "n": 9,
+  "ref": "hours",
+  "text": "How many hours a week do you personally work in the business?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Leadership & Dependency",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "60 or more",
+    "points": 0.0,
+    "priorityLine": "You said you're personally working 60 or more hours a week in the business. A work load at this level can make it challenging to address other core business deficiencies."
+   },
+   {
+    "text": "50 to 60",
+    "points": 1.0,
+    "priorityLine": "You said you're working 50 to 60 hours a week which can makes it challenging to make operational improvements."
+   },
+   {
+    "text": "45 to 50",
+    "points": 2.0,
+    "priorityLine": "You said you're working 45 to 50 hours a week. This can be a challenge but with excellent time management and prioritization operational enhancements are feasible"
+   },
+   {
+    "text": "40 to 45",
+    "points": 3.0,
+    "priorityLine": "You said you're working 40 to 45 hours a week. With an organized schedule, we can tackle operational enhancements"
+   },
+   {
+    "text": "Under 40",
+    "points": 4.0,
+    "priorityLine": "You said you're working under 40 hours a week, a sign of a business that will allow you to focus on operational enhancements."
+   }
+  ],
+  "multiOwner": {
+   "text": "How many hours a week does the typical owner personally work in the business?",
+   "options": {}
+  }
+ },
+ {
+  "n": 10,
+  "ref": "backup_people",
+  "text": "Besides you, how many people could step in and run day-to-day operations tomorrow?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Leadership & Dependency",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No one",
+    "points": 0.0,
+    "priorityLine": "You said no one besides you could run day-to-day operations tomorrow."
+   },
+   {
+    "text": "One person, in a pinch",
+    "points": 1.0,
+    "priorityLine": "You said only one person, informally, could step in tomorrow in a pinch."
+   },
+   {
+    "text": "One person, reliably",
+    "points": 2.0,
+    "priorityLine": "You said one person could reliably step in tomorrow, still a single point of failure."
+   },
+   {
+    "text": "Two or three people",
+    "points": 3.0,
+    "priorityLine": "You said two or three people could step in tomorrow, a strong foundation."
+   },
+   {
+    "text": "A full team that already does this",
+    "points": 4.0,
+    "priorityLine": "You said a full team already runs day-to-day operations without you."
+   }
+  ],
+  "multiOwner": {
+   "text": "Besides the owners, how many people could step in and run day-to-day operations tomorrow?",
+   "options": {}
+  }
+ },
+ {
+  "n": 11,
+  "ref": "bench",
+  "text": "Is there a second layer of leadership below you who can make decisions?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Leadership & Dependency",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No",
+    "points": 0.0,
+    "priorityLine": "You said there's no second layer of leadership below you, every decision still routes through one person."
+   },
+   {
+    "text": "One person, but only for a narrow area",
+    "points": 1.0,
+    "priorityLine": "You said one person below you handles a narrow area, nothing broader, still a single point of failure everywhere else."
+   },
+   {
+    "text": "One person who can make decisions",
+    "points": 2.0,
+    "priorityLine": "You said one person below you can make decisions, a single point of failure."
+   },
+   {
+    "text": "A small team that can make decisions",
+    "points": 3.0,
+    "priorityLine": "You said a small team below you can make decisions, progress, but still room for improvement."
+   },
+   {
+    "text": "A full layer, C-suite through director",
+    "points": 4.0,
+    "priorityLine": "You said there's a full leadership layer below you. This a solid foundation to build on and one that we want to protect as other area of the business are addressed."
+   }
+  ],
+  "multiOwner": {
+   "text": "Is there a second layer of leadership below the owners who can make decisions?",
+   "options": {}
+  }
+ },
+ {
+  "n": 12,
+  "ref": "workflows",
+  "text": "Could a new hire follow your top three workflows using only written instructions, without needing to ask you questions?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Leadership & Dependency",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No, it's all in my head",
+    "points": 0.0,
+    "priorityLine": "You said your top workflows exist only in your head, a new hire couldn't follow them without asking you directly."
+   },
+   {
+    "text": "A little is written down, but mostly not",
+    "points": 1.0,
+    "priorityLine": "You said almost none of your top workflows are written down, a new hire would still need you constantly."
+   },
+   {
+    "text": "Partially written down, with some gaps",
+    "points": 2.0,
+    "priorityLine": "You said your top workflows are only partially written down, with some gaps, a new hire would still need you often."
+   },
+   {
+    "text": "Mostly documented, some gaps remain",
+    "points": 3.0,
+    "priorityLine": "You said your top workflows are mostly documented, with a few gaps left."
+   },
+   {
+    "text": "Fully documented, a new hire could follow it",
+    "points": 4.0,
+    "priorityLine": "You said your top workflows are fully documented. This is a significant value add for growth readiness, and puts you in a great position for continued operations or an eventual succession."
+   }
+  ],
+  "multiOwner": {
+   "text": "Could a new hire follow the top three workflows using only written instructions, without needing to ask the owners questions?",
+   "options": {
+    "0": "No, it's all in our heads"
+   }
+  }
+ },
+ {
+  "n": 13,
+  "ref": "customer_relationships",
+  "text": "Who holds the relationships with your most important customers?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Leadership & Dependency",
+  "axis": "both",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Only me. No one else on the team knows them",
+    "points": 0.0,
+    "priorityLine": "You said you're the only one who knows your key customers. The revenue is tied to you, not the business. A buyer will push to tie part of the price to keeping those accounts, and you can't step back without risking them."
+   },
+   {
+    "text": "Mostly me. One or two others on the team know them",
+    "points": 1.0,
+    "priorityLine": "You said you hold most of the key customer relationships. If you step away, the accounts that matter most are at risk, and a buyer or successor will price that in."
+   },
+   {
+    "text": "Me and a few people on the team share them",
+    "points": 2.0,
+    "priorityLine": "You said you share the key relationships with a few people on the team. The revenue is still more tied to you than it needs to be."
+   },
+   {
+    "text": "Mostly the team. I step in on the biggest accounts",
+    "points": 3.0,
+    "priorityLine": "You said the team holds most of the key relationships and you stay on the biggest accounts. That's a good spot, and the biggest accounts are still the exposure."
+   },
+   {
+    "text": "The team holds them, with written plans for each account",
+    "points": 4.0,
+    "priorityLine": "You said the team holds the key relationships and each account has a written plan. That frees you up now and protects the value of the business in any transition."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "0": "Only the owners. No one else on the team knows them",
+    "1": "Mostly the owners. One or two others on the team know them",
+    "2": "The owners and a few people on the team share them",
+    "3": "Mostly the team. The owners step in on the biggest accounts"
+   }
+  }
+ },
+ {
+  "n": 14,
+  "ref": "outside_review",
+  "text": "How often does someone outside the business, such as a CPA, an outside bookkeeper or an accountant doing a review or audit, look over your financials?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Never",
+    "points": 0.0,
+    "priorityLine": "You said your financials are never reviewed by an outside party. Buyers will want independent verification and up to date data."
+   },
+   {
+    "text": "Rarely, only when required",
+    "points": 1.0,
+    "priorityLine": "You said outside review happens rarely, only when required. Buyers will want independent verification and up to date data."
+   },
+   {
+    "text": "Annually",
+    "points": 2.0,
+    "priorityLine": "You said financials are reviewed annually. This is acceptable with updates when needed."
+   },
+   {
+    "text": "Twice a year or on major changes",
+    "points": 3.0,
+    "priorityLine": "You said financials are reviewed twice. This is essential if you are actively planning to sell the business within the next year."
+   },
+   {
+    "text": "Regularly, and the statements are reviewed or audited",
+    "points": 4.0,
+    "priorityLine": "You said financials are reviewed regularly and audit-ready. This is exactly what a diligence team wants to see and will allow you to be prepared if a LOI is presented."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 15,
+  "ref": "financial_speed",
+  "text": "How quickly can you produce accurate monthly financials after month-end?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Over a month",
+    "points": 0.0,
+    "priorityLine": "You said you can't produce accurate monthly financials, or it takes over a month. This timeline makes it challenging to make accurate, time sensitive, decisions for the business."
+   },
+   {
+    "text": "3-4 weeks",
+    "points": 1.3333,
+    "priorityLine": "You said monthly financials take three to four weeks. This timeline makes it challenging to make accurate, time sensitive, decisions for the business."
+   },
+   {
+    "text": "1-2 weeks",
+    "points": 2.6667,
+    "priorityLine": "You said monthly financials take one to two weeks. This allows for better visibility than monthly, but having numbers weekly allows for real time improvements."
+   },
+   {
+    "text": "Weekly",
+    "points": 4.0,
+    "priorityLine": "You said monthly financials are ready within days, which is an operational strength."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 16,
+  "ref": "addbacks",
+  "text": "How clean are the books when it comes to personal expenses and one-time items?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Personal and business expenses are mixed together",
+    "points": 0.0,
+    "priorityLine": "You said personal and business expenses are mixed together. Buyers and lenders look at adjusted earnings, and add-backs you can't prove are the first thing they cut. Mixed books also make it hard to see how the business is really doing."
+   },
+   {
+    "text": "Some personal expenses run through the business, tracked loosely",
+    "points": 1.0,
+    "priorityLine": "You said some personal expenses run through the business and you track them loosely. Earnings that can't be verified get discounted or thrown out."
+   },
+   {
+    "text": "Mostly kept separate. Adjustments are listed but not backed up",
+    "points": 2.0,
+    "priorityLine": "You said expenses are mostly separate but the adjustments aren't backed up. The earnings number won't hold up when someone challenges it."
+   },
+   {
+    "text": "Kept separate, and adjustments are backed up by records",
+    "points": 3.0,
+    "priorityLine": "You said expenses are separate and the adjustments are backed by records. They haven't been reviewed by anyone outside the business."
+   },
+   {
+    "text": "Kept separate, and a CPA has reviewed the adjustments in writing",
+    "points": 4.0,
+    "priorityLine": "You said expenses are separate and a CPA has reviewed the adjustments in writing. That protects the earnings number a buyer or lender will rely on."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 17,
+  "ref": "cash_forecast",
+  "text": "Do you have a rolling cash-flow forecast that you actually use?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No forecast at all",
+    "points": 0.0,
+    "priorityLine": "You said there's no cash-flow forecast at all. This can lead to cash-flow crunches and instability."
+   },
+   {
+    "text": "I just watch the bank balance",
+    "points": 1.0,
+    "priorityLine": "You said you only watch the bank balance, which shows where you are but not what's coming."
+   },
+   {
+    "text": "A rough forecast that rarely gets updated",
+    "points": 2.0,
+    "priorityLine": "You said you have a rough forecast that rarely gets updated."
+   },
+   {
+    "text": "A forecast updated monthly",
+    "points": 3.0,
+    "priorityLine": "You said the forecast is updated monthly. This is a great start that will allow you to quickly adjust to unexpected operational expenses."
+   },
+   {
+    "text": "A rolling forecast, reviewed monthly and used to make decisions",
+    "points": 4.0,
+    "priorityLine": "You said you run a rolling forecast and use it to make decisions. This is a core strength for financially stable businesses."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "1": "We just watch the bank balance"
+   }
+  }
+ },
+ {
+  "n": 18,
+  "ref": "margin_trend",
+  "text": "How has gross margin trended over the last three years?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Declining",
+    "points": 0.0,
+    "priorityLine": "You said gross margin has been declining over the last three years, that trend gets scrutinized closely in any diligence and is a red flag if the cause cannot being identified and promptly addressed."
+   },
+   {
+    "text": "Roughly flat, trending down slightly",
+    "points": 1.0,
+    "priorityLine": "You said gross margin has been roughly flat but trending down slightly. It is imperative to understand the cause of decline and work on a feasible action plan to resolve."
+   },
+   {
+    "text": "Flat",
+    "points": 2.0,
+    "priorityLine": "You said gross margin has been flat. This is often an issue with leadership capacity and by addressing proper planning and operational deficiencies can be turned around in quarters, not years."
+   },
+   {
+    "text": "Growing slowly",
+    "points": 3.0,
+    "priorityLine": "You said gross margin has been growing. It is important to look at historical data for the business as well as the industry as a whole to determine if you are underperforming or outpacing your industry."
+   },
+   {
+    "text": "Growing strongly",
+    "points": 4.0,
+    "priorityLine": "You said gross margin has been growing strongly. Strong growth is ideal but at times can be a first world problem for business owners. If it is further creating owner dependency it can be a negative. If it is allowing the owner to live their ideal life and prepare for succession, it is a major win."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 19,
+  "ref": "margin_vs_industry",
+  "text": "How do your margins compare to others in your industry?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "I don't know how they compare",
+    "points": 0.0,
+    "priorityLine": "You said you don't know how your margins compare. Without a benchmark you can't tell whether you're leaving money on the table or running pricing a buyer will question."
+   },
+   {
+    "text": "Below average",
+    "points": 1.0,
+    "priorityLine": "You said your margins are below your industry's. That points to pricing, cost or mix problems that a buyer will see in the numbers."
+   },
+   {
+    "text": "About average",
+    "points": 2.0,
+    "priorityLine": "You said your margins are about average. Average margins get an average multiple."
+   },
+   {
+    "text": "Slightly above average",
+    "points": 3.0,
+    "priorityLine": "You said your margins are slightly above average. That's a good sign, but without real benchmarks it's your word against a buyer's."
+   },
+   {
+    "text": "Clearly above average, and I can show it with real benchmarks",
+    "points": 4.0,
+    "priorityLine": "You said your margins are clearly above average and you can show it with real benchmarks. That shows pricing power and supports a stronger multiple."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 20,
+  "ref": "pricing_review",
+  "text": "How often do you review pricing and the profitability of each product or service?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "both",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Never",
+    "points": 0.0,
+    "priorityLine": "You said pricing and profitability by offering never get reviewed. This is a significant risk to the business and profitability and should be remedied quickly. It is common to margin erosion when this isn’t evaluated."
+   },
+   {
+    "text": "Only when something goes wrong",
+    "points": 1.0,
+    "priorityLine": "You said pricing only gets reviewed when something goes wrong. This leads to margin erosion and makes it almost impossible to accurately forecast revenue."
+   },
+   {
+    "text": "Every few years",
+    "points": 2.0,
+    "priorityLine": "You said pricing gets reviewed every few years. Pricing needs to be reviewed on a regular cadence. At a minimum it should be done anytime cost changes occur or anytime operational expenses fluctuate."
+   },
+   {
+    "text": "About once a year",
+    "points": 3.0,
+    "priorityLine": "You said pricing is reviewed about once a year."
+   },
+   {
+    "text": "At least twice a year, with a plan to fix or drop the weakest offerings",
+    "points": 4.0,
+    "priorityLine": "You said pricing and offering profitability are reviewed regularly with a plan to act."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 21,
+  "ref": "revenue_trend",
+  "text": "Over the last three years, has revenue been growing, flat, or declining?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Declining",
+    "points": 0.0,
+    "priorityLine": "You said revenue has been declining over the last three years. This is a red flag whether you’re succession planning or continuing to operate the business yourself. It is imperative to understand the driving factors behind the decline and promptly address those factors."
+   },
+   {
+    "text": "Flat",
+    "points": 1.0,
+    "priorityLine": "You said revenue has been flat. There are numerous things that cause this but one of the more common ones is the owner having too many core responsibilities than fall on them."
+   },
+   {
+    "text": "Growing under 10% a year",
+    "points": 2.0,
+    "priorityLine": "You said revenue is growing under 10% a year. This can be further evaluated and benchmarked against your industry."
+   },
+   {
+    "text": "Growing 10% to 20% a year",
+    "points": 3.0,
+    "priorityLine": "You said revenue is growing 5% to 10% a year. This can be further evaluated and benchmarked against your industry."
+   },
+   {
+    "text": "Growing over 20% a year",
+    "points": 4.0,
+    "priorityLine": "You said revenue is growing over 10% a year. This can be further evaluated and benchmarked against your industry."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 22,
+  "ref": "recurring_revenue",
+  "text": "What share of revenue is recurring or under contract, rather than one-time?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Under 20%",
+    "points": 0.0,
+    "priorityLine": "You said under 20% of revenue is recurring or under contract. This can lead to a very fragile business and make it challenging for succession as almost all revenue must be won again on a regular basis. This will also make succession challenging."
+   },
+   {
+    "text": "20% to 40%",
+    "points": 1.0,
+    "priorityLine": "You said 20% to 40% of revenue is recurring. This can lead to a very fragile business and make it challenging for succession as almost all revenue must be won again on a regular basis. This will also make succession challenging."
+   },
+   {
+    "text": "40% to 60%",
+    "points": 2.0,
+    "priorityLine": "You said 40% to 60% of revenue is recurring. This helps by having some financial stability, but does not protect the business in the event of a business disruption,"
+   },
+   {
+    "text": "60% to 80%",
+    "points": 3.0,
+    "priorityLine": "You said 60% to 80% of revenue is recurring. This is a healthy level of your revenue to count on each month."
+   },
+   {
+    "text": "Over 80%",
+    "points": 4.0,
+    "priorityLine": "You said over 80% of revenue is recurring. This is industry leading in most cases and will have a positive impact on continued operations or any succession plan."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 23,
+  "ref": "revenue_volatility",
+  "text": "How predictable is your revenue from month to month?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Financial Health",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Very lumpy. I can't tell what next quarter looks like",
+    "points": 0.0,
+    "priorityLine": "You said revenue is lumpy and you can't tell what next quarter looks like. A business with no visibility is hard to plan, finance or sell, and buyers price that uncertainty in."
+   },
+   {
+    "text": "It swings with the season or the cycle, and it catches us off guard",
+    "points": 1.0,
+    "priorityLine": "You said revenue swings with the season or the cycle and it catches you off guard. Swings you didn't plan for strain cash and make earnings look riskier than they are."
+   },
+   {
+    "text": "Some swings, and I can see about a quarter ahead",
+    "points": 2.0,
+    "priorityLine": "You said revenue has some swings and you can see about a quarter ahead. A quarter of visibility is short for hiring, investing or a buyer's forecast."
+   },
+   {
+    "text": "Mostly steady, with a good view of the next six months",
+    "points": 3.0,
+    "priorityLine": "You said revenue is mostly steady with a good view of the next six months. That's solid. What's missing is contracts or backlog behind it."
+   },
+   {
+    "text": "Steady, with contracts or backlog covering the next year",
+    "points": 4.0,
+    "priorityLine": "You said revenue is steady, with contracts or backlog covering the next year. That predictability is what buyers and lenders pay a premium for."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 24,
+  "ref": "sales_team_size",
+  "text": "Besides the owners, how many people spend most of their time selling?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "None. The owners sell"
+   },
+   {
+    "text": "None. Work comes in without anyone selling"
+   },
+   {
+    "text": "1"
+   },
+   {
+    "text": "2 to 3"
+   },
+   {
+    "text": "4 to 10"
+   },
+   {
+    "text": "More than 10"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 25,
+  "ref": "lead_gen",
+  "text": "How is new business primarily generated?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Almost entirely the owner's efforts",
+    "points": 0.0,
+    "priorityLine": "You said new business comes almost entirely from your personal relationships. That business lives and dies with you as the owner and can make it challenging to grow beyond your own personal capacity."
+   },
+   {
+    "text": "Mostly the owner, with a little outside help",
+    "points": 1.0,
+    "priorityLine": "You said new business is mostly the owner, with a little outside help, but still leans heavily on you. That business lives and dies with you as the owner and can make it challenging to grow beyond your own personal capacity."
+   },
+   {
+    "text": "Some marketing, but inconsistent",
+    "points": 2.0,
+    "priorityLine": "You said marketing exists but is inconsistent, new business is still unpredictable without you pushing it."
+   },
+   {
+    "text": "A repeatable marketing and sales process",
+    "points": 3.0,
+    "priorityLine": "You said there's a repeatable marketing and sales process. This allows business growth to expand beyond the owners capacity."
+   },
+   {
+    "text": "A dedicated sales team with a documented pipeline",
+    "points": 4.0,
+    "priorityLine": "You said there's a dedicated sales team with a documented pipeline. This is a genuine strength of your business."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "0": "Almost entirely the owners' efforts",
+    "1": "Mostly the owners, with a little outside help"
+   }
+  }
+ },
+ {
+  "n": 26,
+  "ref": "sales_process",
+  "text": "Is your sales process written down, and could it run without you?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "both",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "I'm the main salesperson and nothing is written down",
+    "points": 0.0,
+    "priorityLine": "You said you're the main salesperson and nothing is written down, so business growth is fully dependent on you, which can be a recipe for disaster ."
+   },
+   {
+    "text": "I close most deals, and a few steps are written down",
+    "points": 1.0,
+    "priorityLine": "You said you close most deals and only a few steps are written down, so business growth is almost fully dependent on you, which can be a recipe for disaster."
+   },
+   {
+    "text": "Others sell too, but each person does it their own way",
+    "points": 2.0,
+    "priorityLine": "You said others sell but each in their own way, so results depend on the person. This can lead to irregular results and cause the business to heavily depend on a salespersons talent, not a reproducible process."
+   },
+   {
+    "text": "A documented process that most sellers follow",
+    "points": 3.0,
+    "priorityLine": "You said there's a documented process most sellers follow, which is a good base to build on. At scale, gaps can still exist if there are “Mavericks”."
+   },
+   {
+    "text": "A documented process run by a sales leader or team, with the owner out of the day-to-day",
+    "points": 4.0,
+    "priorityLine": "You said a documented process is run without the owner. This is a strength that is seen among top performing growth leaders."
+   }
+  ],
+  "multiOwner": {
+   "text": "Is the sales process written down, and could it run without the owners?",
+   "options": {
+    "0": "The owners are the main salespeople and nothing is written down",
+    "1": "The owners close most deals, and a few steps are written down",
+    "4": "A documented process run by a sales leader or team, with the owners out of the day-to-day"
+   }
+  }
+ },
+ {
+  "n": 27,
+  "ref": "pipeline_visibility",
+  "text": "Do you have visibility into the sales pipeline or backlog for the next three to six months?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No visibility beyond this month",
+    "points": 0.0,
+    "priorityLine": "You said there's no visibility into the pipeline beyond this month, meaning growth is essentially unplanned."
+   },
+   {
+    "text": "Rough idea, nothing tracked",
+    "points": 1.0,
+    "priorityLine": "You said pipeline visibility is rough and nothing is tracked formally, this is hard to forecast or defend in diligence."
+   },
+   {
+    "text": "A pipeline that gets updated periodically",
+    "points": 2.0,
+    "priorityLine": "You said there's a pipeline that gets updated periodically, which is a good start but commonly falls by the wayside when other aspects of the business consume your attention."
+   },
+   {
+    "text": "A tracked pipeline, reviewed monthly",
+    "points": 3.0,
+    "priorityLine": "You said there's a tracked pipeline reviewed monthly. This is a good foundation, but companies that operate out of their CRM on a daily basis perform better than those that don’t."
+   },
+   {
+    "text": "A live, accurate pipeline reviewed regularly",
+    "points": 4.0,
+    "priorityLine": "You said there's a live, accurate pipeline reviewed regularly. This is a genuine strength to your business and a common practice amongst top performing companies."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 28,
+  "ref": "close_rate",
+  "text": "Do you know your close rate, and do you work to improve it?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No idea",
+    "points": 0.0,
+    "priorityLine": "You said you have no idea what your close rate is, so there's no way to tell whether sales is improving. This typically wastes marketing budget and sales inefficiencies that can have a significant impact on revenue and profitability."
+   },
+   {
+    "text": "A rough sense only",
+    "points": 1.0,
+    "priorityLine": "You said you have only a rough sense of your close rate. This typically wastes marketing budget and sales inefficiencies that can have a significant impact on revenue and profitability."
+   },
+   {
+    "text": "I track it but rarely discuss it",
+    "points": 2.0,
+    "priorityLine": "You said you track close rate but rarely discuss it, so the number isn't driving operational improvements."
+   },
+   {
+    "text": "Tracked monthly",
+    "points": 3.0,
+    "priorityLine": "You said close rate is tracked monthly, a good habit that can become more impactful with targets."
+   },
+   {
+    "text": "Tracked by source and by seller, with a target and a plan",
+    "points": 4.0,
+    "priorityLine": "You said close rate is tracked by source and seller with a target. This is an operational advantage for your business."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "2": "We track it but rarely discuss it"
+   }
+  }
+ },
+ {
+  "n": 29,
+  "ref": "concentration",
+  "text": "What share of revenue comes from your single largest customer?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Over 40%",
+    "points": 0.0,
+    "priorityLine": "You said your single largest customer is over 40% of revenue, losing that one account would be an existential risk."
+   },
+   {
+    "text": "25% to 40%",
+    "points": 1.0,
+    "priorityLine": "You said your largest customer is 25% to 40% of revenue. At this level, losing that client could lead to a massive economic downturn to the business."
+   },
+   {
+    "text": "15% to 25%",
+    "points": 2.0,
+    "priorityLine": "You said your largest customer is 15% to 25% of revenue, still worth diversifying."
+   },
+   {
+    "text": "10% to 15%",
+    "points": 3.0,
+    "priorityLine": "You said your largest customer is 10% to 15% of revenue, which is healthy and common across most industries."
+   },
+   {
+    "text": "Under 10%",
+    "points": 4.0,
+    "priorityLine": "You said your largest customer is under 10% of revenue, which is extremely healthy."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 30,
+  "ref": "churn",
+  "text": "Do you track customer retention or churn?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No",
+    "points": 0.0,
+    "priorityLine": "You said you don't track customer retention or churn at all. A lack of visibility into customer lifecycles can be a recipe for disaster."
+   },
+   {
+    "text": "Roughly, nothing written down",
+    "points": 1.0,
+    "priorityLine": "You said retention is tracked only roughly and informally. A lack of visibility into customer lifecycles can be a recipe for disaster."
+   },
+   {
+    "text": "Yes, but not against a target",
+    "points": 2.0,
+    "priorityLine": "You said retention is tracked but not against a target. This is a good habit without a benchmark, which typically means clear action steps are not generated and acted on."
+   },
+   {
+    "text": "Yes, tracked, with a rough target",
+    "points": 3.0,
+    "priorityLine": "You said retention is tracked with a rough target. This gives you valuable insights on your customer lifecycle but is still lacking the granularity to create an air tight seal around your customers."
+   },
+   {
+    "text": "Yes, tracked regularly against a target",
+    "points": 4.0,
+    "priorityLine": "You said retention is tracked regularly against a target. Whether you intend to continue to grow and operate your business or choose to transition out of it, your clarity around customer churn positions you well."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 31,
+  "ref": "revenue_per_client",
+  "text": "Do you track revenue per client, and is there a plan to grow it?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No",
+    "points": 0.0,
+    "priorityLine": "You said you don't track revenue per client, so growth from existing clients goes unmanaged."
+   },
+   {
+    "text": "Roughly, nothing written down",
+    "points": 1.0,
+    "priorityLine": "You said you track revenue per client only roughly, which is too loose to act on."
+   },
+   {
+    "text": "Tracked, with no plan to grow it",
+    "points": 2.0,
+    "priorityLine": "You said you track revenue per client but have no plan to grow it, so the data isn't being used."
+   },
+   {
+    "text": "Tracked, with some upsell or cross-sell efforts",
+    "points": 3.0,
+    "priorityLine": "You said there are some upsell or cross-sell efforts. This is a starting point but needs more detail and consistent implementation to maximizes impact."
+   },
+   {
+    "text": "Tracked, with a plan and a target",
+    "points": 4.0,
+    "priorityLine": "You said you track it with a plan and a target. Using real-time data to drive existing customer revenue creates a more predictable revenue stream."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 32,
+  "ref": "customer_lifetime_value",
+  "text": "Do you know the lifetime value of a customer, and do you use it to guide decisions?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Sales & Customer Concentration",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No idea",
+    "points": 0.0,
+    "priorityLine": "You said you have no idea what a customer is worth over time. Without it you can't tell how much you can afford to spend winning one."
+   },
+   {
+    "text": "A rough sense of what customers are worth, nothing per customer",
+    "points": 1.0,
+    "priorityLine": "You said you have a rough sense of what customers are worth but nothing per customer. Rough numbers hide your best and worst customers."
+   },
+   {
+    "text": "I could estimate it, but I don't track it",
+    "points": 2.0,
+    "priorityLine": "You said you could estimate customer lifetime value but don't track it. An estimate won't show whether it's rising or falling."
+   },
+   {
+    "text": "Tracked, but not used to guide decisions",
+    "points": 3.0,
+    "priorityLine": "You said you track it but don't use it to guide decisions. The number exists, but it isn't steering spend or pricing."
+   },
+   {
+    "text": "Tracked by customer type and used to decide how much to spend winning customers",
+    "points": 4.0,
+    "priorityLine": "You said you track lifetime value by customer type and use it to set how much to spend winning customers. That is how growth stays profitable."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 33,
+  "ref": "marketing_mix",
+  "text": "Is your marketing mostly paid or organic?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "We don't do any marketing"
+   },
+   {
+    "text": "Organic only, no ad spend"
+   },
+   {
+    "text": "Mostly organic with some paid"
+   },
+   {
+    "text": "About half paid and half organic"
+   },
+   {
+    "text": "Mostly paid"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 34,
+  "ref": "paid_channels",
+  "text": "Which paid marketing do you use? Select all that apply.",
+  "kind": "multi",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "marketing_mix",
+   "anyOf": [
+    2,
+    3,
+    4
+   ]
+  },
+  "showIfNote": "Shown only if the owner says marketing is at least partly paid.",
+  "options": [
+   {
+    "text": "Meta (Facebook and Instagram)"
+   },
+   {
+    "text": "Google (search or display ads)"
+   },
+   {
+    "text": "TikTok"
+   },
+   {
+    "text": "LinkedIn"
+   },
+   {
+    "text": "Other paid social or ad platforms"
+   },
+   {
+    "text": "A marketing agency"
+   },
+   {
+    "text": "An in-house marketing team"
+   },
+   {
+    "text": "Other"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 35,
+  "ref": "paid_budget",
+  "text": "Roughly how much do you spend on paid marketing each month?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "marketing_mix",
+   "anyOf": [
+    2,
+    3,
+    4
+   ]
+  },
+  "showIfNote": "Shown only if the owner says marketing is at least partly paid.",
+  "options": [
+   {
+    "text": "Under $1,000"
+   },
+   {
+    "text": "$1,000 to $5,000"
+   },
+   {
+    "text": "$5,000 to $15,000"
+   },
+   {
+    "text": "$15,000 to $50,000"
+   },
+   {
+    "text": "Over $50,000"
+   },
+   {
+    "text": "Not sure"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 36,
+  "ref": "target_customer",
+  "text": "Can you describe your best customer and why they choose you?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Not clearly. We take whoever buys",
+    "points": 0.0,
+    "priorityLine": "You said you take whoever buys and haven't defined your best customer. Marketing aimed at everyone reaches no one."
+   },
+   {
+    "text": "Roughly, but nothing is written down",
+    "points": 1.0,
+    "priorityLine": "You said you roughly know your best customer but nothing is written down. If it's only in your head, nobody else can act on it."
+   },
+   {
+    "text": "It's written down, but the team doesn't use it",
+    "points": 2.0,
+    "priorityLine": "You said it's written down but the team doesn't use it. A target nobody follows is just a document."
+   },
+   {
+    "text": "It's written down and guides who we go after",
+    "points": 3.0,
+    "priorityLine": "You said it's written down and guides who you go after. The open question is whether it shows up in your messaging."
+   },
+   {
+    "text": "It's written down, guides our marketing and sales, and we turn down poor fits",
+    "points": 4.0,
+    "priorityLine": "You said it's written down, guides marketing and sales, and you turn down poor fits. That protects margins and makes growth easier to predict."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 37,
+  "ref": "brand_recognition",
+  "text": "Do customers come to you by name, or do you win mostly on price and availability?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Mostly price and availability",
+    "points": 0.0,
+    "priorityLine": "You said you win mostly on price and availability. That makes customers easy to lose and margins hard to hold."
+   },
+   {
+    "text": "Price and availability, with some repeat customers",
+    "points": 1.0,
+    "priorityLine": "You said you win on price and availability with some repeat customers. Loyalty is there, but it isn't tied to your name yet."
+   },
+   {
+    "text": "Some customers ask for us by name",
+    "points": 2.0,
+    "priorityLine": "You said some customers ask for you by name. That's a start, and it's still a small share of the business."
+   },
+   {
+    "text": "Most new customers already know us or were referred by name",
+    "points": 3.0,
+    "priorityLine": "You said most new customers already know you or were referred by name. That's an asset, and it's worth more when it doesn't depend on you personally."
+   },
+   {
+    "text": "We're the known name in our market and customers seek us out",
+    "points": 4.0,
+    "priorityLine": "You said you're the known name in your market and customers seek you out. That supports pricing power and a stronger multiple."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 38,
+  "ref": "marketing_plan",
+  "text": "Do you have a written marketing plan and a budget for it?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No plan and no budget",
+    "points": 0.0,
+    "priorityLine": "You said there's no marketing plan and no budget. Marketing gets done when there's time, so growth depends on how busy the week is."
+   },
+   {
+    "text": "A budget of sorts, but no written plan",
+    "points": 1.0,
+    "priorityLine": "You said there's a budget of sorts but no written plan. Money without a plan goes to whatever comes up first."
+   },
+   {
+    "text": "A written plan, but no set budget",
+    "points": 2.0,
+    "priorityLine": "You said there's a written plan but no set budget. A plan with no money behind it rarely gets done."
+   },
+   {
+    "text": "A written plan with a budget, reviewed occasionally",
+    "points": 3.0,
+    "priorityLine": "You said there's a written plan and a budget that gets reviewed once in a while. It's in place, but loosely tied to results."
+   },
+   {
+    "text": "A written plan with a budget, reviewed at least quarterly and tied to revenue goals",
+    "points": 4.0,
+    "priorityLine": "You said there's a written plan and budget, reviewed at least quarterly and tied to revenue goals. That ties marketing directly to growth, and anyone looking at the business can see it."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 39,
+  "ref": "marketing_consistency",
+  "text": "How consistent and measured is your marketing?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No marketing. New business just shows up",
+    "points": 0.0,
+    "priorityLine": "You said there's no marketing and new business just shows up. Growth is left to chance, and revenue you can't explain or repeat is hard to plan around or sell."
+   },
+   {
+    "text": "Now and then, nothing tracked",
+    "points": 1.0,
+    "priorityLine": "You said marketing is occasional and nothing is tracked. Without tracking you can't tell what works, so you can't scale it."
+   },
+   {
+    "text": "Regular, but we don't measure results",
+    "points": 2.0,
+    "priorityLine": "You said marketing is regular but results aren't measured. That is spend with no way to know what to keep or cut."
+   },
+   {
+    "text": "Regular, and we look at results from time to time",
+    "points": 3.0,
+    "priorityLine": "You said marketing is regular and results get a look once in a while. It works, but without a set review it stays hard to count on."
+   },
+   {
+    "text": "Planned, regular, and measured against goals",
+    "points": 4.0,
+    "priorityLine": "You said marketing is planned and measured against goals. That gives the business a repeatable source of new customers that doesn't depend on you."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 40,
+  "ref": "marketing_ownership",
+  "text": "Who owns marketing in the business?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Nobody. It gets done when I have time",
+    "points": 0.0,
+    "priorityLine": "You said nobody owns marketing. It happens when you have time, which means it mostly doesn't."
+   },
+   {
+    "text": "I do, on top of everything else",
+    "points": 1.0,
+    "priorityLine": "You said you run marketing on top of everything else. That caps growth at your free hours and keeps the business tied to you."
+   },
+   {
+    "text": "Someone on the team handles it alongside other duties",
+    "points": 2.0,
+    "priorityLine": "You said someone on the team handles it alongside other duties. It will always lose to the daily work."
+   },
+   {
+    "text": "A dedicated person or outside firm runs it with set goals",
+    "points": 3.0,
+    "priorityLine": "You said a dedicated person or firm runs it with set goals. Without a budget and regular reporting, results are hard to judge."
+   },
+   {
+    "text": "A dedicated person or outside firm runs it with goals and a budget, and reports results every month",
+    "points": 4.0,
+    "priorityLine": "You said a dedicated owner runs marketing with goals, a budget and monthly reporting. That makes it repeatable without you."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 41,
+  "ref": "online_referrals",
+  "text": "How reliably do your website, online reviews, and customer referrals bring in new business?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "They don't. We have little online presence and no referral effort",
+    "points": 0.0,
+    "priorityLine": "You said your website, reviews and referrals don't bring in business. Customers check these before they call, and leads are being lost that you never see."
+   },
+   {
+    "text": "A basic website and a few reviews. Referrals just happen",
+    "points": 1.0,
+    "priorityLine": "You said you have a basic website and a few reviews, and referrals just happen. Growth that depends on luck is hard to forecast."
+   },
+   {
+    "text": "A good website and good reviews, but we don't ask for referrals",
+    "points": 2.0,
+    "priorityLine": "You said you have a good website and good reviews but don't ask for referrals. Asking is usually the cheapest way to get new customers, and it's being left on the table."
+   },
+   {
+    "text": "A good website, good reviews, and we ask for referrals and get steady leads from them",
+    "points": 3.0,
+    "priorityLine": "You said your website, reviews and referrals bring in steady leads. That's a solid base. What's missing is knowing which source brings the best customers."
+   },
+   {
+    "text": "Our online presence and referrals bring in a big share of new business, and we track where each lead came from",
+    "points": 4.0,
+    "priorityLine": "You said your online presence and referrals bring in a big share of new business and you track the source. That doesn't depend on you, and it's worth more to any buyer or successor."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 42,
+  "ref": "acquisition_cost",
+  "text": "Do you know what it costs to win a new customer?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Marketing",
+  "axis": "growth",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No idea",
+    "points": 0.0,
+    "priorityLine": "You said you have no idea what it costs to win a customer. Without that number you can't tell whether growth is making money."
+   },
+   {
+    "text": "A rough sense of total marketing spend, nothing per customer",
+    "points": 1.0,
+    "priorityLine": "You said you know total marketing spend but not the cost per customer. Spend with no cost per customer can hide channels that lose money."
+   },
+   {
+    "text": "I could estimate it, but I don't track it",
+    "points": 2.0,
+    "priorityLine": "You said you could estimate it but don't track it. An estimate won't show whether the cost is rising."
+   },
+   {
+    "text": "Tracked, but not used to guide spending",
+    "points": 3.0,
+    "priorityLine": "You said you track it but don't use it to guide spending. The number is there, but it isn't steering the money."
+   },
+   {
+    "text": "Tracked by channel and used to decide where to spend",
+    "points": 4.0,
+    "priorityLine": "You said you track the cost by channel and use it to decide where to spend. That is how marketing scales without wasting money."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "2": "We could estimate it, but we don't track it"
+   }
+  }
+ },
+ {
+  "n": 43,
+  "ref": "tech_systems",
+  "text": "Is your core business software current and integrated, or patched together?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "both",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Outdated, disconnected tools",
+    "points": 0.0,
+    "priorityLine": "You said core systems are outdated and disconnected, that leads to friction on every transaction and a flag in diligence."
+   },
+   {
+    "text": "Mostly outdated, a few newer tools",
+    "points": 1.0,
+    "priorityLine": "You said systems are mostly outdated with a few newer tools, still mostly patched together."
+   },
+   {
+    "text": "A mix, some integration",
+    "points": 2.0,
+    "priorityLine": "You said systems are a mix with some integration. functionality has some gaps."
+   },
+   {
+    "text": "Current and mostly connected",
+    "points": 3.0,
+    "priorityLine": "You said systems are modern and mostly integrated. This is a good foundation."
+   },
+   {
+    "text": "Fully connected, and it can handle growth",
+    "points": 4.0,
+    "priorityLine": "You said systems are fully integrated and built to scale. This sets the stage for accelerating growth and capacity."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 44,
+  "ref": "crm_use",
+  "text": "Do you use a CRM or similar system to track customers and deals, and does the team keep it current?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "both",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No. Customer information is in my head, email or spreadsheets",
+    "points": 0.0,
+    "priorityLine": "You said customer information lives in your head, email or spreadsheets. Leads fall through and nobody else can pick up a customer relationship."
+   },
+   {
+    "text": "We have one, but few people use it",
+    "points": 1.0,
+    "priorityLine": "You said you have a CRM but few people use it. A system nobody uses is a cost with no return."
+   },
+   {
+    "text": "We use it, but the data is often out of date",
+    "points": 2.0,
+    "priorityLine": "You said the team uses it but the data is often out of date. Stale data gives you bad forecasts."
+   },
+   {
+    "text": "The team uses it consistently and it's mostly current",
+    "points": 3.0,
+    "priorityLine": "You said the team uses it consistently and it's mostly current. The open question is whether the data is driving forecasts and decisions."
+   },
+   {
+    "text": "It's the system of record, always current, and we use it to report and forecast",
+    "points": 4.0,
+    "priorityLine": "You said it's the system of record, always current and used for reporting and forecasting. That makes customer relationships a business asset instead of something in one person's head."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 45,
+  "ref": "ai_use",
+  "text": "How is your team using AI and modern tools to save time today?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Not at all",
+    "points": 0.0,
+    "priorityLine": "You said your team isn't using AI at all, so time is being spent on work that could be handled more efficiently."
+   },
+   {
+    "text": "A few people experiment on their own",
+    "points": 1.0,
+    "priorityLine": "You said a few people experiment on their own, with no shared approach. This leads to inefficiency and can harm the brand when not properly implemented. Many companies are starting to lose their brand identity and sounding more robotic."
+   },
+   {
+    "text": "Some tools are in use, but there's no plan",
+    "points": 2.0,
+    "priorityLine": "You said some tools are in use with no real plan, so the gains are scattered."
+   },
+   {
+    "text": "Used in a few specific workflows, with some ground rules",
+    "points": 3.0,
+    "priorityLine": "You said AI is used in specific workflows with some guidelines, a good start."
+   },
+   {
+    "text": "Used across the business, with a plan and ground rules",
+    "points": 4.0,
+    "priorityLine": "You said AI is used deliberately across the business with a plan and guidelines."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 46,
+  "ref": "kpis",
+  "text": "Do you track KPIs and review them on a regular schedule?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No, I go by feel",
+    "points": 0.0,
+    "priorityLine": "You said you run the business by feel with no KPIs, so problems show up late and often are missed all together."
+   },
+   {
+    "text": "A few numbers, checked when I think of it",
+    "points": 1.0,
+    "priorityLine": "You said you check a few numbers only when you think of it. Problems show up late and often are missed all together."
+   },
+   {
+    "text": "A handful of KPIs, reviewed occasionally",
+    "points": 2.0,
+    "priorityLine": "You said you have a handful of KPIs reviewed occasionally. The thought process is heading in the right direction but lacks consistency and execution."
+   },
+   {
+    "text": "Clear KPIs, reviewed monthly",
+    "points": 3.0,
+    "priorityLine": "You said KPIs are reviewed monthly. This is a good foundation that should have a more regular cadence to maximize impact."
+   },
+   {
+    "text": "Clear KPIs with owners and targets, reviewed weekly or monthly",
+    "points": 4.0,
+    "priorityLine": "You said KPIs have owners and targets and get reviewed regularly, which is a strength of the company."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "0": "No, we go by feel",
+    "1": "A few numbers, checked when we think of it"
+   }
+  }
+ },
+ {
+  "n": 47,
+  "ref": "process_consistency",
+  "text": "Does output quality hold steady regardless of who on the team is doing the work, or does it depend on the person?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Quality depends heavily on who's doing the work",
+    "points": 0.0,
+    "priorityLine": "You said output quality depends heavily on who's doing the work. This commonly causes operational inefficiencies that if left unaddressed, lead to an inconsistent finished product."
+   },
+   {
+    "text": "Mostly depends on the person, a few things written down",
+    "points": 1.0,
+    "priorityLine": "You said quality mostly depends on the person, with a few things written down. This commonly causes operational inefficiencies that if left unaddressed, lead to an inconsistent finished product."
+   },
+   {
+    "text": "Some procedures exist but are followed inconsistently",
+    "points": 2.0,
+    "priorityLine": "You said some procedures exist but are followed inconsistently, the documentation exists, the discipline doesn't yet."
+   },
+   {
+    "text": "Most core processes are documented and followed",
+    "points": 3.0,
+    "priorityLine": "You said most core processes are documented and followed. Sharpening the pencil on the last few open items gives you a great finished product to build on."
+   },
+   {
+    "text": "Fully documented, followed, and checked for quality",
+    "points": 4.0,
+    "priorityLine": "You said processes are fully documented, followed, and checked for quality, a genuine strength to the brands reputation."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 48,
+  "ref": "quality_tracking",
+  "text": "Do you track errors, rework, or customer complaints, and act on what you find?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No. We only hear about problems when a customer is upset",
+    "points": 0.0,
+    "priorityLine": "You said you only hear about problems when a customer is upset. Problems that show up late cost more and cost you customers."
+   },
+   {
+    "text": "We handle complaints as they come in. Nothing is tracked",
+    "points": 1.0,
+    "priorityLine": "You said complaints get handled as they come in and nothing is tracked. Without a record you can't see repeat problems."
+   },
+   {
+    "text": "We keep a list of problems but rarely look at it",
+    "points": 2.0,
+    "priorityLine": "You said you keep a list of problems but rarely look at it. The list isn't turning into fewer repeat problems."
+   },
+   {
+    "text": "We track problems and review them regularly",
+    "points": 3.0,
+    "priorityLine": "You said problems are tracked and reviewed regularly. Without tracking the cause, you may be fixing symptoms."
+   },
+   {
+    "text": "We track problems by cause, review them on a schedule, and have fixed the ones that kept coming back",
+    "points": 4.0,
+    "priorityLine": "You said problems are tracked by cause, reviewed on a schedule and the repeat ones have been fixed. That shows quality is managed, not left to chance, and it cuts rework and lost customers."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 49,
+  "ref": "capacity",
+  "text": "If demand doubled tomorrow, could current systems and staff handle it?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No",
+    "points": 0.0,
+    "priorityLine": "You said the business could not handle demand doubling tomorrow. This indicates significant capacity issues that need to be addressed immediately."
+   },
+   {
+    "text": "With major strain",
+    "points": 1.0,
+    "priorityLine": "You said doubled demand would cause major strain. Capacity limitation can cause significant stagnation."
+   },
+   {
+    "text": "With some strain",
+    "points": 2.0,
+    "priorityLine": "You said doubled demand would cause some strain. This is manageable, but should be addressed before other growth initiatives are implemented."
+   },
+   {
+    "text": "With minor strain",
+    "points": 3.0,
+    "priorityLine": "You said doubled demand would cause minor strain. Tweaking this now is better than having to overhaul this later."
+   },
+   {
+    "text": "Yes, comfortably",
+    "points": 4.0,
+    "priorityLine": "You said the business could handle doubled demand comfortably. This is indicative it is time to emphasize the growth side of the business."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 50,
+  "ref": "capital_intensity",
+  "text": "How much do you have to spend on equipment and replacements just to keep revenue where it is?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "A large share of profit every year",
+    "points": 0.0,
+    "priorityLine": "You said keeping revenue where it is takes a large share of profit every year in equipment and replacements. That cash isn't available to you, and a buyer values earnings after that spend."
+   },
+   {
+    "text": "A lot, and it comes in big, unplanned hits",
+    "points": 1.0,
+    "priorityLine": "You said equipment spending is high and comes in big, unplanned hits. Surprise spending drains cash and makes earnings less reliable."
+   },
+   {
+    "text": "A moderate amount, mostly planned",
+    "points": 2.0,
+    "priorityLine": "You said equipment spending is moderate and mostly planned. It still comes out of the cash flow a buyer counts."
+   },
+   {
+    "text": "A small, predictable amount",
+    "points": 3.0,
+    "priorityLine": "You said equipment spending is small and predictable. That keeps more of every dollar of earnings."
+   },
+   {
+    "text": "Almost nothing",
+    "points": 4.0,
+    "priorityLine": "You said the business needs almost no equipment spend. That means earnings turn into cash, which buyers favor."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 51,
+  "ref": "supply_chain",
+  "text": "How concentrated is your supply chain?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": {
+   "ref": "model",
+   "anyOf": [
+    0,
+    2
+   ]
+  },
+  "showIfNote": "Shown only if the business is Product-based or a mix of both.",
+  "options": [
+   {
+    "text": "Highly, one or two key suppliers with no backup",
+    "points": 0.0,
+    "priorityLine": "You said your supply chain is highly concentrated with one or two key suppliers and no backup, a single disruption could stop production."
+   },
+   {
+    "text": "Highly concentrated, with a loose backup",
+    "points": 1.0,
+    "priorityLine": "You said supply is highly concentrated but with an informal backup. This is the start of a continuity plan but needs continued time and attention."
+   },
+   {
+    "text": "Moderately concentrated",
+    "points": 2.0,
+    "priorityLine": "You said supply is moderately concentrated. This is the start of a continuity plan but needs continued time and attention."
+   },
+   {
+    "text": "Diversified, with some backups",
+    "points": 3.0,
+    "priorityLine": "You said supply is diversified with some backups. A review sequence should be developed as it helps establish cost protection."
+   },
+   {
+    "text": "Diversified, with tested backups",
+    "points": 4.0,
+    "priorityLine": "You said supply is diversified with tested backups and is well protected."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 52,
+  "ref": "client_length",
+  "text": "What's the average length of a client relationship?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Operations & Systems",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": {
+   "ref": "model",
+   "anyOf": [
+    1
+   ]
+  },
+  "showIfNote": "Shown only if the business is Service-based.",
+  "options": [
+   {
+    "text": "Under 6 months",
+    "points": 0.0,
+    "priorityLine": "You said the average client relationship lasts under six months, that turnover makes revenue hard to predict and grow."
+   },
+   {
+    "text": "6 months to 1 year",
+    "points": 1.0,
+    "priorityLine": "You said average client relationships run six months to a year. There is still significant room for improvement to maximize growth and profitability."
+   },
+   {
+    "text": "1 to 2 years",
+    "points": 2.0,
+    "priorityLine": "You said average client relationships run one to two years. This is allowing for you to have better financial forecasting, but still a significant churn."
+   },
+   {
+    "text": "2 to 5 years",
+    "points": 3.0,
+    "priorityLine": "You said average client relationships run two to five years. This is becoming a strength of the company."
+   },
+   {
+    "text": "Over 5 years",
+    "points": 4.0,
+    "priorityLine": "You said average client relationships run over five years. This is exceptional and will carry a lot of weight in the event of a sale or lead to excellent revenue and profit margins if the company is retained."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 53,
+  "ref": "turnover",
+  "text": "How has turnover in key roles looked over the last two years?",
+  "kind": "choice",
+  "scored": true,
+  "category": "People & Culture",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "High, we've lost several key people",
+    "points": 0.0,
+    "priorityLine": "You said you've lost several key people in the last two years, that instability shows up in institutional knowledge and morale alike."
+   },
+   {
+    "text": "Some turnover, more than we'd like",
+    "points": 1.0,
+    "priorityLine": "You said turnover has been higher than you'd like. Culture starts with the owner and you will need to show up consistently to retain the talent that can lead your company."
+   },
+   {
+    "text": "Some turnover, roughly normal",
+    "points": 2.0,
+    "priorityLine": "You said turnover has been roughly normal, worth watching before it becomes a pattern."
+   },
+   {
+    "text": "Low turnover",
+    "points": 3.0,
+    "priorityLine": "You said turnover has been low, which typically speaks volumes to you as a leader."
+   },
+   {
+    "text": "Very stable team",
+    "points": 4.0,
+    "priorityLine": "You said the team has been very stable which speaks volumes to you as a leader."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 54,
+  "ref": "key_person_disruption",
+  "text": "If your top two employees left tomorrow, how disruptive would it be?",
+  "kind": "choice",
+  "scored": true,
+  "category": "People & Culture",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Severe, the business would struggle",
+    "points": 0.0,
+    "priorityLine": "You said losing your top two employees tomorrow would be severe as the business leans on very few people."
+   },
+   {
+    "text": "Significant, we'd scramble for months",
+    "points": 1.0,
+    "priorityLine": "You said it would be significant and you'd scramble for months. This shows the business is too concentrated in too few hands and it needs to be addressed in a timely manner."
+   },
+   {
+    "text": "Significant, but we'd recover",
+    "points": 2.0,
+    "priorityLine": "You said it would be significant but you'd recover. It is always better to address problems before they arise when it comes to personnel, especially ones that interact with your customers and vendors on a regular basis."
+   },
+   {
+    "text": "Manageable with effort",
+    "points": 3.0,
+    "priorityLine": "You said it would be manageable with effort. This is a sign of having a business that can run without you involved in every decision which allows for growth or succession."
+   },
+   {
+    "text": "Minimal, we could absorb it",
+    "points": 4.0,
+    "priorityLine": "You said it would be minimal, the business can absorb change."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 55,
+  "ref": "role_clarity",
+  "text": "Are roles, responsibilities, and expectations written down for each position?",
+  "kind": "choice",
+  "scored": true,
+  "category": "People & Culture",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No, people figure it out as they go",
+    "points": 0.0,
+    "priorityLine": "You said roles and expectations aren't written down. People are guessing at what's expected, and every question lands on you."
+   },
+   {
+    "text": "A few roles have an understood job, nothing written",
+    "points": 1.0,
+    "priorityLine": "You said only a few roles have clear expectations, and none are written. You can't hold people to a standard that isn't defined."
+   },
+   {
+    "text": "Some roles are written down, others are not",
+    "points": 2.0,
+    "priorityLine": "You said some roles are defined and others aren't. The gaps show up as dropped tasks and work that lands back on you."
+   },
+   {
+    "text": "Most roles are written down, with what is expected",
+    "points": 3.0,
+    "priorityLine": "You said most roles have written responsibilities and expectations. The few that don't are where work still falls through."
+   },
+   {
+    "text": "Every role is written down, with goals and a regular review",
+    "points": 4.0,
+    "priorityLine": "You said every role has written responsibilities, goals and a regular review. That lets the team run without you in every conversation."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 56,
+  "ref": "onboarding",
+  "text": "How do you train and onboard new hires?",
+  "kind": "choice",
+  "scored": true,
+  "category": "People & Culture",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No process. People learn by watching",
+    "points": 0.0,
+    "priorityLine": "You said new hires learn by watching, with no process. Ramp-up is slow and quality depends on whoever trains them."
+   },
+   {
+    "text": "Depends on who has time",
+    "points": 1.0,
+    "priorityLine": "You said onboarding depends on who has time. Results vary from hire to hire and your best people lose hours training."
+   },
+   {
+    "text": "A few written steps, but they are not used consistently",
+    "points": 2.0,
+    "priorityLine": "You said a few steps are written down but not used consistently. A process that's only sometimes followed leaves the same gaps as having none."
+   },
+   {
+    "text": "A written plan that most new hires go through",
+    "points": 3.0,
+    "priorityLine": "You said there's a written plan most new hires go through. Without check-ins or measures, you can't see how fast people get productive."
+   },
+   {
+    "text": "A written plan with check-ins, and we measure how it is working",
+    "points": 4.0,
+    "priorityLine": "You said onboarding has a written plan, check-ins and measured results. That protects quality as you grow and cuts reliance on any one trainer."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 57,
+  "ref": "incentive_alignment",
+  "text": "Do any employees besides you have profit-sharing, equity, or another long-term incentive tied to the business?",
+  "kind": "choice",
+  "scored": true,
+  "category": "People & Culture",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No one but me has any stake in the outcome",
+    "points": 0.0,
+    "priorityLine": "You said no one besides you has any stake in the outcome, every other key person's upside is a paycheck, not the business's success."
+   },
+   {
+    "text": "Occasional bonuses, nothing tied to long-term value",
+    "points": 1.0,
+    "priorityLine": "You said there are occasional bonuses, but nothing tied to long-term outcomes driven by your employees."
+   },
+   {
+    "text": "A couple of key people share in profits, with nothing in writing",
+    "points": 2.0,
+    "priorityLine": "You said a couple of key people have informal profit-sharing, a start, but nothing that survives a change in ownership."
+   },
+   {
+    "text": "A written incentive plan for key roles",
+    "points": 3.0,
+    "priorityLine": "You said there's a formal incentive plan for key roles, leading to alignment towards the success of the business."
+   },
+   {
+    "text": "Equity or a long-term bonus for key leaders",
+    "points": 4.0,
+    "priorityLine": "You said key leaders have equity or long-term incentives, exactly what keeps a team together through a crisis, transition or transaction."
+   }
+  ],
+  "multiOwner": {
+   "text": "Do any employees besides the owners have profit-sharing, equity, or another long-term incentive tied to the business?",
+   "options": {
+    "0": "No one but the owners has any stake in the outcome"
+   }
+  }
+ },
+ {
+  "n": 58,
+  "ref": "key_employee_agreements",
+  "text": "Do your key employees have written agreements that protect the business, such as confidentiality, non-solicit, or retention terms?",
+  "kind": "choice",
+  "scored": true,
+  "category": "People & Culture",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "None. Nothing is in writing",
+    "points": 0.0,
+    "priorityLine": "You said nothing is in writing with anyone. If a key employee leaves, nothing stops them from taking customers, know-how or other employees."
+   },
+   {
+    "text": "Standard employment paperwork only",
+    "points": 1.0,
+    "priorityLine": "You said employees have standard paperwork only. That usually doesn't protect customer relationships or confidential information if a key person leaves."
+   },
+   {
+    "text": "Confidentiality agreements only",
+    "points": 2.0,
+    "priorityLine": "You said you only have confidentiality agreements. A key person could still leave and take customers or other employees."
+   },
+   {
+    "text": "Confidentiality and non-solicit agreements for key roles",
+    "points": 3.0,
+    "priorityLine": "You said key roles have confidentiality and non-solicit agreements. Nothing yet gives those people a reason to stay through a sale or transition."
+   },
+   {
+    "text": "Confidentiality, non-solicit, and retention agreements for key roles, reviewed by an attorney",
+    "points": 4.0,
+    "priorityLine": "You said key roles have confidentiality, non-solicit and retention agreements reviewed by an attorney. Buyers and successors look for this when deciding whether the team will stay."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 59,
+  "ref": "contracts",
+  "text": "Are contracts with customers, vendors, and employees in writing and current?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Mostly verbal",
+    "points": 0.0,
+    "priorityLine": "You said contracts with customers, vendors, and employees are mostly informal. There is significant risk associated with this and the more documentation in place, the more protected the business is if something goes wrong."
+   },
+   {
+    "text": "A few are in writing, most aren't",
+    "points": 1.0,
+    "priorityLine": "You said only a few contracts are in writing, most aren't. There is significant risk associated with this and the more documentation in place, the more protected the business is if and when something goes wrong."
+   },
+   {
+    "text": "Some in writing",
+    "points": 2.0,
+    "priorityLine": "You said some contracts are in writing, a start, but still mostly exposed to risk."
+   },
+   {
+    "text": "Most in writing",
+    "points": 3.0,
+    "priorityLine": "You said most contracts are in writing, a good starting point but worth the time and effort to clean up."
+   },
+   {
+    "text": "All in writing and reviewed regularly",
+    "points": 4.0,
+    "priorityLine": "You said all contracts are in writing and reviewed regularly. This minimizes risk to the business and is exactly what a buyer or successor wants to see."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 60,
+  "ref": "change_of_control",
+  "text": "Do your largest customer, supplier, and lease contracts allow the business to be sold without the other party's consent?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "We haven't looked at that",
+    "points": 0.0,
+    "priorityLine": "You said your key contracts haven't been checked for what happens in a sale or transfer. A contract that needs the other side's consent hands them leverage late in a deal."
+   },
+   {
+    "text": "We know some need consent, but haven't checked which",
+    "points": 1.0,
+    "priorityLine": "You said some contracts need consent but you haven't checked which. That is a surprise waiting for the moment a buyer or successor is involved."
+   },
+   {
+    "text": "We looked quickly. A few need the other side's consent",
+    "points": 2.0,
+    "priorityLine": "You said a few contracts need the other side's consent. Those are points where the other party can slow or reprice a deal."
+   },
+   {
+    "text": "We reviewed them, listed the consents, and have a plan to get them",
+    "points": 3.0,
+    "priorityLine": "You said the consents are listed and you have a plan to get them. The list hasn't been confirmed by an attorney."
+   },
+   {
+    "text": "An attorney reviewed them, and they either allow a sale or the consents are lined up",
+    "points": 4.0,
+    "priorityLine": "You said an attorney has reviewed the contracts and the consents are lined up. That removes a common cause of delay and renegotiation in a sale or transfer."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 61,
+  "ref": "ip_ownership",
+  "text": "Are the business's key intangibles, trademarks, formulas, client lists, software, licenses, actually owned by the business and documented, or tied to you personally?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Tied to me personally, nothing in writing",
+    "points": 0.0,
+    "priorityLine": "You said key intangibles are informally tied to you personally, that has to be cleaned up and formally assigned to the business before any sale or transition. Even if a transaction is not the intention, preparing as though it is the best course of action"
+   },
+   {
+    "text": "Mostly not in writing, a couple of things are",
+    "points": 1.0,
+    "priorityLine": "You said intangibles are mostly informal, with a couple of things documented."
+   },
+   {
+    "text": "Some are in writing, most aren't",
+    "points": 2.0,
+    "priorityLine": "You said some intangibles are formal but most are still informal. Tightening this up will be important, as it is always important to have a succession plan."
+   },
+   {
+    "text": "Most are in writing and owned by the business",
+    "points": 3.0,
+    "priorityLine": "You said most intangibles are formal and owned by the business. It is worth ensuring this is well documented and addressed."
+   },
+   {
+    "text": "All in writing and owned by the business",
+    "points": 4.0,
+    "priorityLine": "You said everything is fully formal, documented, and owned by the business, exactly what a buyer wants to see."
+   }
+  ],
+  "multiOwner": {
+   "text": "Are the business's key intangibles, trademarks, formulas, client lists, software, licenses, actually owned by the business and documented, or tied to the owners personally?",
+   "options": {
+    "0": "Tied to the owners personally, nothing in writing"
+   }
+  }
+ },
+ {
+  "n": 62,
+  "ref": "compliance",
+  "text": "Any pending litigation, regulatory issues, or unreviewed compliance gaps?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Yes, something significant",
+    "points": 0.0,
+    "priorityLine": "You said there's something significant pending in litigation, regulatory issues, or compliance gaps, that needs resolving before anything else."
+   },
+   {
+    "text": "Yes, but relatively minor",
+    "points": 1.0,
+    "priorityLine": "You said there's something pending but it's relatively minor. This is worth resolving as quickly as possible."
+   },
+   {
+    "text": "Some minor issues",
+    "points": 2.0,
+    "priorityLine": "You said there are some minor issues. This is worth resolving as quickly as possible."
+   },
+   {
+    "text": "None known, but we haven't checked closely",
+    "points": 3.0,
+    "priorityLine": "You said none are known, but it hasn't been closely checked, worth an actual review rather than an assumption."
+   },
+   {
+    "text": "None, and we've checked",
+    "points": 4.0,
+    "priorityLine": "You said none are known and it's been actively verified internally and by outside counsel"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 63,
+  "ref": "tax_compliance",
+  "text": "Are your business tax returns filed on time, and do they match your financial statements?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Not sure, or there are open issues",
+    "points": 0.0,
+    "priorityLine": "You said you're not sure about your tax filings, or there are open issues. Unresolved tax problems are a common reason buyers cut the price or lenders pull back, and they can cost you money now."
+   },
+   {
+    "text": "Filed, but late at times, and they don't match the financials",
+    "points": 1.0,
+    "priorityLine": "You said returns have been late at times and don't match the financials. Anyone reviewing the business will ask which set of numbers is right."
+   },
+   {
+    "text": "Filed on time, but we can't explain every difference from the financials",
+    "points": 2.0,
+    "priorityLine": "You said returns are on time but you can't explain every difference from the financials. That's a question every buyer, lender or successor will ask."
+   },
+   {
+    "text": "Filed on time, and they match the financials",
+    "points": 3.0,
+    "priorityLine": "You said returns are on time and match the financials. State filings are the last gap a reviewer would check."
+   },
+   {
+    "text": "Filed on time, they match the financials, and a CPA reviews them, including state filings where we have staff or sales",
+    "points": 4.0,
+    "priorityLine": "You said returns are on time, match the financials and a CPA reviews them, including state filings. A clean tax history helps a sale, a loan or a handoff move faster."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 64,
+  "ref": "insurance",
+  "text": "Do you review your insurance coverage regularly against the risks the business faces?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "I'm not sure what coverage we have",
+    "points": 0.0,
+    "priorityLine": "You said you're not sure what insurance the business has. An uncovered loss can sink the business or a future transition."
+   },
+   {
+    "text": "Basic required coverage only, rarely reviewed",
+    "points": 1.0,
+    "priorityLine": "You said coverage is basic and rarely reviewed. Risks change as the business grows, and the gaps usually show up after a claim."
+   },
+   {
+    "text": "Coverage in place, but not reviewed in over three years",
+    "points": 2.0,
+    "priorityLine": "You said coverage is in place but hasn't been reviewed in over three years. It may no longer fit the business."
+   },
+   {
+    "text": "Reviewed every one to three years with a broker or advisor",
+    "points": 3.0,
+    "priorityLine": "You said coverage is reviewed every one to three years with an advisor. Risks can move faster than that."
+   },
+   {
+    "text": "Reviewed at least annually with an advisor, including liability, cyber, and key-person coverage",
+    "points": 4.0,
+    "priorityLine": "You said coverage is reviewed every year with an advisor and includes liability, cyber and key-person. That lowers risk, and a buyer, successor or lender will expect it."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "0": "We're not sure what coverage we have"
+   }
+  }
+ },
+ {
+  "n": 65,
+  "ref": "corporate_records",
+  "text": "Are ownership records, licenses, and corporate filings current and organized?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Legal & Risk",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "I'm not sure where they are",
+    "points": 0.0,
+    "priorityLine": "You said you're not sure where ownership records, licenses and filings are. That slows down financing, a sale or a handoff, and costs you time even if none of those are planned."
+   },
+   {
+    "text": "Some exist, but many are out of date",
+    "points": 1.0,
+    "priorityLine": "You said some records exist but many are out of date. Old filings and licenses cause problems when you need them most."
+   },
+   {
+    "text": "Mostly current, but spread around",
+    "points": 2.0,
+    "priorityLine": "You said records are mostly current but spread around. That costs time on any deal, loan or handoff."
+   },
+   {
+    "text": "Current and kept in one place",
+    "points": 3.0,
+    "priorityLine": "You said records are current and in one place. The open question is whether anyone outside the business has checked them."
+   },
+   {
+    "text": "Current, in one place, and reviewed with an attorney or CPA each year",
+    "points": 4.0,
+    "priorityLine": "You said records are current, in one place and reviewed with an attorney or CPA every year. A buyer, lender or successor will find what they need without a fight."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "0": "We're not sure where they are"
+   }
+  }
+ },
+ {
+  "n": 66,
+  "ref": "strategic_plan",
+  "text": "Do you have a written strategic plan you actually revisit?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Growth & Exit Planning",
+  "axis": "both",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No written plan",
+    "points": 0.0,
+    "priorityLine": "You said there's no written strategic plan, decisions are being made without a shared reference point."
+   },
+   {
+    "text": "Ideas in my head, nothing written",
+    "points": 1.0,
+    "priorityLine": "You said plans exist only as ideas in your head, nothing written, nothing a team could align around."
+   },
+   {
+    "text": "Written but rarely used",
+    "points": 2.0,
+    "priorityLine": "You said a plan exists but is written and rarely used, it's not actually driving decisions."
+   },
+   {
+    "text": "Reviewed occasionally",
+    "points": 3.0,
+    "priorityLine": "You said the plan is reviewed occasionally. Regular reviews and enhancements is important."
+   },
+   {
+    "text": "Reviewed quarterly",
+    "points": 4.0,
+    "priorityLine": "You said the plan is reviewed quarterly, adjusted when needed, and implemented."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "1": "Ideas in our heads, nothing written"
+   }
+  }
+ },
+ {
+  "n": 67,
+  "ref": "growth_runway",
+  "text": "Can you point to specific ways the business could grow over the next three years, and have you tested any of them?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Growth & Exit Planning",
+  "axis": "growth",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No, growth has happened on its own",
+    "points": 0.0,
+    "priorityLine": "You said growth has just happened on its own. Growth you can see coming is worth more to a buyer and easier to run, and without a plan there's nothing to show."
+   },
+   {
+    "text": "A few ideas, none written down or tested",
+    "points": 1.0,
+    "priorityLine": "You said you have a few ideas that aren't written down or tested. Ideas alone don't carry much weight with a buyer or a lender."
+   },
+   {
+    "text": "A short list of ideas, with one or two tried",
+    "points": 2.0,
+    "priorityLine": "You said you have a short list of ideas and have tried one or two. Without a record of what happened, you can't tell what works."
+   },
+   {
+    "text": "A written plan, and we've tested the main ideas on a small scale",
+    "points": 3.0,
+    "priorityLine": "You said you have a written plan and have tested the main ideas on a small scale. Without a budget and an owner for each, they stall."
+   },
+   {
+    "text": "A written plan, tested ideas, a budget, and a person in charge of each",
+    "points": 4.0,
+    "priorityLine": "You said you have a written plan, tested ideas, a budget and someone in charge of each. That growth story can be checked, and it supports a higher price if you sell."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 68,
+  "ref": "advisory_team",
+  "text": "Do you have outside advisors (CPA, attorney, financial advisor) who understand your goals for the business and meet with you at least once a year?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Growth & Exit Planning",
+  "axis": "both",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No, I only call someone when something breaks",
+    "points": 0.0,
+    "priorityLine": "You said you only call an advisor when something breaks. Problems that planning would have caught end up costing more."
+   },
+   {
+    "text": "I have a CPA for taxes and nothing beyond that",
+    "points": 1.0,
+    "priorityLine": "You said you have a CPA for taxes and nothing beyond that. Taxes look backward. Planning for growth, a handoff or a sale takes a wider team."
+   },
+   {
+    "text": "I have advisors, but they don't know my goals for the business",
+    "points": 2.0,
+    "priorityLine": "You said you have advisors who don't know your goals for the business. Advice without your goals behind it is generic."
+   },
+   {
+    "text": "Advisors who know my goals, and we talk occasionally",
+    "points": 3.0,
+    "priorityLine": "You said your advisors know your goals and you talk occasionally. Occasional conversations don't keep pace with a changing business."
+   },
+   {
+    "text": "Advisors who know my goals, work together, and meet with me at least once a year",
+    "points": 4.0,
+    "priorityLine": "You said your advisors know your goals, work together and meet with you at least once a year. That is an advantage in any growth, transition or sale."
+   }
+  ],
+  "multiOwner": {
+   "text": null,
+   "options": {
+    "0": "No, we only call someone when something breaks",
+    "1": "We have a CPA for taxes and nothing beyond that",
+    "2": "We have advisors, but they don't know our goals for the business",
+    "3": "Advisors who know our goals, and we talk occasionally",
+    "4": "Advisors who know our goals, work together, and meet with us at least once a year"
+   }
+  }
+ },
+ {
+  "n": 69,
+  "ref": "owner_goals",
+  "text": "Do you know what the business needs to provide for you, or be worth to you, when you step back?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Growth & Exit Planning",
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "I haven't thought about it",
+    "points": 0.0,
+    "priorityLine": "You said you haven't thought about what the business needs to provide for you when you step back. Without a target you can't tell what to build or when you're ready."
+   },
+   {
+    "text": "A general idea, no numbers",
+    "points": 1.0,
+    "priorityLine": "You said you have a general idea but no numbers. Without a number, it's a hope and not a plan."
+   },
+   {
+    "text": "A rough number I haven't tested",
+    "points": 2.0,
+    "priorityLine": "You said you have a rough number you haven't tested. Until it's checked against your finances, you don't know if it holds up."
+   },
+   {
+    "text": "A specific number, reviewed with a financial advisor",
+    "points": 3.0,
+    "priorityLine": "You said you have a specific number reviewed with a financial advisor. That gives the business a clear target."
+   },
+   {
+    "text": "A specific number and a written plan I review each year",
+    "points": 4.0,
+    "priorityLine": "You said you have a specific number and a written plan you review each year. That makes every other decision about the business easier."
+   }
+  ],
+  "multiOwner": {
+   "text": "Do you know what the business needs to provide for each owner, or be worth to the owners, when they step back?",
+   "options": {
+    "0": "We haven't thought about it",
+    "2": "A rough number we haven't tested",
+    "4": "A specific number and a written plan we review each year"
+   }
+  }
+ },
+ {
+  "n": 70,
+  "ref": "continuity_plan",
+  "text": "If something happened to you tomorrow, is there a documented plan for who runs things?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Growth & Exit Planning",
+  "axis": "capacity",
+  "allowNA": true,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "No plan at all",
+    "points": 0.0,
+    "priorityLine": "You said there's no documented plan for who runs things if something happened to you tomorrow, that's a significant risk to the people who depend on the business."
+   },
+   {
+    "text": "People would figure it out, nothing planned",
+    "points": 1.0,
+    "priorityLine": "You said people would figure it out, with nothing planned. This is a significant risk if that day ever comes."
+   },
+   {
+    "text": "A rough idea",
+    "points": 2.0,
+    "priorityLine": "You said it's an informal idea only, nothing anyone could execute under pressure."
+   },
+   {
+    "text": "A written outline",
+    "points": 3.0,
+    "priorityLine": "You said there's a written outline."
+   },
+   {
+    "text": "A full, funded plan",
+    "points": 4.0,
+    "priorityLine": "You said there's a full, funded plan. This protects the business and sets you apart from many companies."
+   }
+  ],
+  "multiOwner": {
+   "text": "If something happened to one of the owners tomorrow, is there a documented plan for who runs things?",
+   "options": {}
+  }
+ },
+ {
+  "n": 71,
+  "ref": "sale_readiness_docs",
+  "text": "How close are you to having a clean, organized set of documents, financials, org chart, contracts, cap table, ready to hand a buyer or lender?",
+  "kind": "choice",
+  "scored": true,
+  "category": "Growth & Exit Planning",
+  "axis": "capacity",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Nothing prepared",
+    "points": 0.0,
+    "priorityLine": "You said nothing is prepared yet in terms of a clean document set, this alone can add months to any future succession planning or transaction."
+   },
+   {
+    "text": "A few things exist, mostly outdated",
+    "points": 1.0,
+    "priorityLine": "You said a few things exist but are mostly outdated, still a lot of work before prepared for diligence."
+   },
+   {
+    "text": "Some pieces exist but scattered",
+    "points": 2.0,
+    "priorityLine": "You said some pieces exist but are scattered, worth organizing now, before it's urgent."
+   },
+   {
+    "text": "Most of it organized",
+    "points": 3.0,
+    "priorityLine": "You said most of it is organized. Starting to create a data room and organizing all readily available documents and identifying what’s missing."
+   },
+   {
+    "text": "A complete set, ready to hand over",
+    "points": 4.0,
+    "priorityLine": "You said there's a complete, buyer-ready set ready for review in a data room."
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 72,
+  "ref": "exit_intent",
+  "text": "What's your ideal timeline and outcome?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "Sell to a third party in the next one to three years"
+   },
+   {
+    "text": "Pass the business to family or an internal successor"
+   },
+   {
+    "text": "Keep running it indefinitely, just want it running better"
+   },
+   {
+    "text": "Not sure yet"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 73,
+  "ref": "successor_dev",
+  "text": "Has that successor been identified, and are they actively being developed for the role?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "exit_intent",
+   "anyOf": [
+    1
+   ]
+  },
+  "showIfNote": "Shown only if the ideal outcome is passing the business to family or an internal successor.",
+  "options": [
+   {
+    "text": "No"
+   },
+   {
+    "text": "Identified, but not being developed yet"
+   },
+   {
+    "text": "Being actively developed"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 74,
+  "ref": "valued_recently",
+  "text": "Have you had the business informally valued in the last two years?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "exit_intent",
+   "anyOf": [
+    0
+   ]
+  },
+  "showIfNote": "Shown only if the ideal outcome is selling to a third party in the next one to three years.",
+  "options": [
+   {
+    "text": "No"
+   },
+   {
+    "text": "Yes"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 75,
+  "ref": "ebitda",
+  "text": "Optional: roughly what is annual EBITDA or owner profit? This lets us show a dollar range instead of just a percentage.",
+  "kind": "number",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [],
+  "multiOwner": null
+ },
+ {
+  "n": 76,
+  "ref": "earnings_type",
+  "text": "Does that number include your own salary added back in, or is it after paying yourself (or a manager) a market-rate salary?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "ebitda",
+   "answered": true
+  },
+  "showIfNote": "Shown only if an EBITDA figure was entered.",
+  "options": [
+   {
+    "text": "It includes my own compensation added back (this is my take-home, not a market wage)"
+   },
+   {
+    "text": "It's after paying myself or a manager a normal market-rate salary"
+   },
+   {
+    "text": "Not sure"
+   }
+  ],
+  "multiOwner": {
+   "text": "Does that number include the owners' salaries added back in, or is it after paying the owners (or managers) a market-rate salary?",
+   "options": {
+    "0": "It includes the owners' compensation added back (this is take-home, not a market wage)",
+    "1": "It's after paying the owners or managers a normal market-rate salary"
+   }
+  }
+ },
+ {
+  "n": 77,
+  "ref": "revenue_actual",
+  "text": "Optional: roughly what is actual annual revenue, in dollars? This helps us sanity-check margin.",
+  "kind": "number",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [],
+  "multiOwner": null
+ },
+ {
+  "n": 78,
+  "ref": "real_estate",
+  "text": "Which best describes the building or land the business operates from?",
+  "kind": "choice",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [
+   {
+    "text": "We lease from an unrelated landlord"
+   },
+   {
+    "text": "The business owns it"
+   },
+   {
+    "text": "I or a related party own it separately and the business pays market rent"
+   },
+   {
+    "text": "I or a related party own it separately and the business pays below market rent, or none"
+   },
+   {
+    "text": "The business doesn't depend on a location (remote, mobile or home-based)"
+   }
+  ],
+  "multiOwner": null
+ },
+ {
+  "n": 79,
+  "ref": "real_estate_value",
+  "text": "Optional: roughly what is the property worth today, in dollars, before any mortgage?",
+  "kind": "number",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "real_estate",
+   "anyOf": [
+    1,
+    2,
+    3
+   ]
+  },
+  "showIfNote": "Shown only if the business or a related party owns the property.",
+  "options": [],
+  "multiOwner": null
+ },
+ {
+  "n": 80,
+  "ref": "rent_gap",
+  "text": "Optional: how much more rent per year would the business pay if it rented the property from a stranger at market rate? If it pays nothing today, enter the full yearly rent.",
+  "kind": "number",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": {
+   "ref": "real_estate",
+   "anyOf": [
+    1,
+    3
+   ]
+  },
+  "showIfNote": "Shown only if the business owns the property, or a related party owns it and the business pays below market rent or none.",
+  "options": [],
+  "multiOwner": null
+ },
+ {
+  "n": 81,
+  "ref": "hard_assets",
+  "text": "Optional: roughly what are the equipment, vehicles and inventory worth today, in dollars?",
+  "kind": "number",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [],
+  "multiOwner": null
+ },
+ {
+  "n": 82,
+  "ref": "business_debt",
+  "text": "Optional: roughly how much does the business owe on loans, lines of credit and equipment financing, in dollars?",
+  "kind": "number",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [],
+  "multiOwner": null
+ },
+ {
+  "n": 83,
+  "ref": "contact",
+  "text": "Last step. Where can we reach you?",
+  "kind": "contact",
+  "scored": false,
+  "category": null,
+  "axis": "none",
+  "allowNA": false,
+  "showIf": null,
+  "showIfNote": null,
+  "options": [],
+  "multiOwner": null,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Name",
+    "required": true
+   },
+   {
+    "name": "company",
+    "label": "Company",
+    "required": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "required": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "required": true
+   }
+  ]
+ }
+]

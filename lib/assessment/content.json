@@ -1,0 +1,122 @@
+{
+ "_note": "Draft wording from Heartland_Readiness_Assessment_Questions_and_Scoring.docx, Sections 3 and 6. The doc marks this wording as a draft for review. Contact note changed from 'All three' to 'All four' because a company field was added.",
+ "weights": {
+  "Leadership & Dependency": 17.5,
+  "Financial Health": 17.5,
+  "Sales & Customer Concentration": 8,
+  "Marketing": 7,
+  "Operations & Systems": 15,
+  "People & Culture": 15,
+  "Legal & Risk": 5,
+  "Growth & Exit Planning": 15
+ },
+ "tiers": [
+  [
+   "Foundation Needed",
+   "Most of what makes a business run without you isn't in place yet. That's common for owner-run businesses, and it's where the most can be gained."
+  ],
+  [
+   "Early Groundwork",
+   "A few things are in place, but most areas need work before the business can run without you or a buyer or successor would be comfortable. You need a plan and an order of attack."
+  ],
+  [
+   "Big Gaps",
+   "Several areas have gaps that cost you time and money now, and that a buyer would use to push the price down. Fix the biggest ones first and the picture changes fast."
+  ],
+  [
+   "Taking Shape",
+   "Some pieces are in place and the next moves are clear. Without a plan and a regular review, progress stalls."
+  ],
+  [
+   "Building Structure",
+   "Several important areas are in order. The work now is closing the gaps in the rest."
+  ],
+  [
+   "Gaining Traction",
+   "More of the business runs on process and people than on you. What's left is specific and fixable."
+  ],
+  [
+   "Running Smoother",
+   "Most areas hold up. Shift from fixing problems to building on what works."
+  ],
+  [
+   "Well Built",
+   "This business is run well, with good systems and a capable team. A few targeted fixes and there's little left to negotiate over or worry about."
+  ],
+  [
+   "Nearly Ready",
+   "The business is close to what a buyer or successor wants to see. The last gaps are usually paperwork and consistency. Close them and you have options."
+  ],
+  [
+   "Exit Ready",
+   "The business scores well in every area that matters. That's rare. Protect it whether or not a sale or transition is close."
+  ]
+ ],
+ "zones": {
+  "Leverage": "The ultimate goal. Your operations scale predictably, your revenue is uncapped, and the business runs efficiently without relying on your personal stamina.",
+  "Burnout": "Your sales are thriving, but your delivery, systems, and people are breaking under the weight. You are one bad month away from an operational crisis.",
+  "Stagnant": "You have built great systems and have room to scale, but your sales and marketing engine is cold. You are paying for overhead you aren't utilizing.",
+  "Danger": "The business is flatlining on revenue, and the owner is too exhausted or buried in daily fires to fix the structural issues."
+ },
+ "zonesFlag": "Burnout and Danger copy is flagged for review in the source doc.",
+ "nextSteps": [
+  "A sale is the goal, so the categories below map directly to what a buyer's diligence team will test first. Every gap is leverage for them at the negotiating table.",
+  "Readiness doesn't mean you're selling. Passing the business to family or an internal successor takes the same groundwork: a business that runs without you, clean numbers and a leadership team that can carry it. The only difference is you pick who gets it.",
+  "Even with no transition planned, this work pays off now. Fewer decisions run through you, the numbers get cleaner, and the business gets simpler and more profitable to run.",
+  "Whether this ends in a sale, a family handoff, or nothing at all, the work below is the same. It pays off whichever way you go."
+ ],
+ "industries": [
+  {
+   "name": "Professional services & consulting",
+   "adj": 0.05,
+   "note": "In professional services, the first question is whether the client relationships belong to the firm or to one person."
+  },
+  {
+   "name": "Healthcare & wellness",
+   "adj": 0.15,
+   "note": "In healthcare and wellness, compliance, licensure, and how much depends on individual providers matter as much as the financials."
+  },
+  {
+   "name": "Manufacturing & industrial",
+   "adj": 0,
+   "note": "In manufacturing, equipment condition, supply chain concentration, and documented processes carry the most weight."
+  },
+  {
+   "name": "Retail & e-commerce",
+   "adj": -0.15,
+   "note": "In retail and e-commerce, it comes down to customer acquisition cost, repeat-purchase rate, and supplier concentration."
+  },
+  {
+   "name": "Food, beverage & distribution",
+   "adj": -0.2,
+   "note": "In food, beverage, and distribution, margin stability and key account concentration drive the conversation."
+  },
+  {
+   "name": "Construction & trades",
+   "adj": -0.05,
+   "note": "In construction and trades, backlog quality, licensing, and who owns the relationships with GCs and clients decide how steady the business is."
+  },
+  {
+   "name": "Technology & software",
+   "adj": 0.2,
+   "note": "In technology, the quality of recurring revenue and how much of the code and client base sits with one founder matter most."
+  },
+  {
+   "name": "Other",
+   "adj": 0,
+   "note": "Every industry has its own version of this. We'll get specific to yours on the call."
+  }
+ ],
+ "email": {
+  "contactQuestion": "Last step. Where can we reach you?",
+  "contactNote": "All four are required to see your results. A True Heartland advisor may follow up by phone or email about them.",
+  "button": "Email my results to True Heartland",
+  "subject": "Heartland Readiness results: {name}",
+  "opening": "Hello True Heartland team, I just completed the Heartland Readiness Assessment and would like to talk through my results.",
+  "closing": "Thank you,"
+ },
+ "headings": {
+  "top": "Your top 3 priorities",
+  "room": "Where there's still room to tighten"
+ }
+}
