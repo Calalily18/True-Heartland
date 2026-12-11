@@ -180,8 +180,11 @@ export function valueRange(i: ValueInputs): ValueResult {
   if (!i.ebitda || i.ebitda <= 0) return none("no EBITDA entered");
 
   const rng = i.revenueRangeIdx != null ? REVENUE_RANGES[i.revenueRangeIdx] : undefined;
-  // Only an entered revenue figure feeds BizComps and the cross-check. No figure: both are omitted.
+  // Only an entered revenue figure feeds the revenue cross-check.
   const rev = i.revenueActual && i.revenueActual > 0 ? i.revenueActual : undefined;
+  // BizComps picks its bucket from the revenue entered, or the middle of the revenue range (docx, Section 4).
+  // "Over $50M" has no top, so its floor is used; any figure over $700K lands in the same bucket.
+  const salesForBizComps = rev ?? (rng ? (Number.isFinite(rng[1]) ? (rng[0] + rng[1]) / 2 : rng[0]) : undefined);
   const revCeiling = i.revenueActual ?? rng?.[1];
   if (revCeiling != null && i.ebitda > revCeiling) return none("EBITDA is higher than revenue");
 
@@ -195,7 +198,7 @@ export function valueRange(i: ValueInputs): ValueResult {
   if (e <= 0) return none("EBITDA is zero or less after market rent");
 
   const sources = [ibba(e)];
-  if (e < 2e6 && rev != null) sources.push(bizcomps(rev));
+  if (e < 2e6 && salesForBizComps != null) sources.push(bizcomps(salesForBizComps));
   const center = sources.reduce((t, x) => t + x, 0) / sources.length;
   const lo = Math.min(center * 0.75, ...sources);
   const hi = Math.max(center * 1.25, ...sources);

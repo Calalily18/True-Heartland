@@ -1,6 +1,6 @@
 # Heartland Readiness Assessment: build spec for Claude Code
 
-Source of truth for scoring and wording: `Heartland_Readiness_Assessment_Questions_and_Scoring.docx` (keep a copy in `docs/`).
+Source of truth for scoring and wording: `docs/assessment/Heartland Readiness Assessment Questions and Scoring.docx`.
 This file turns it into build work. If this file and the docx disagree, the docx wins, and the difference goes in the pull request description.
 
 ## Files in this package
@@ -10,9 +10,9 @@ This file turns it into build work. If this file and the docx disagree, the docx
 | `questions.json` | All 83 questions: ref, wording, options, points, priority lines, Growth/Capacity tag, Not-applicable flag, show-if rules, multi-owner wording |
 | `content.json` | Weights, 10 tiers, zone text, next-steps text by goal, industry notes and multiples, email wording |
 | `scoring.ts` | Pure scoring engine: category %, overall, tier, priorities, Growth x Capacity zone, ballpark value, contact validation |
-| `scoring.test.ts` | 12 tests, including both worked examples from the docx (overall 56, tier 6; value $1.4M to $2.4M, gap $162,540 to $406,350) |
+| `scoring.test.ts` | 13 tests, including both worked examples from the docx (overall 56, tier 6; value $1.4M to $2.4M, gap $162,540 to $406,350) |
 
-Run the tests with `node --test scoring.test.ts` (Node 22.6 or newer). Place the four files in `lib/assessment/`. The scoring code runs on the server only. The browser sends raw answers and the server scores them.
+Run the tests with `npm test` (Node 22.12 or newer). The files live in `lib/assessment/`. The scoring code runs on the server only. The browser sends raw answers and the server scores them.
 
 ## Rules the code enforces (docx section in brackets)
 
@@ -24,8 +24,8 @@ Run the tests with `node --test scoring.test.ts` (Node 22.6 or newer). Place the
 6. Growth x Capacity: average answer position over questions tagged Growth or Both (growth axis) and Capacity or Both (capacity axis). 50 or more is high. Leverage = high/high, Burnout = high growth/low capacity, Stagnant = low growth/high capacity, Danger = low/low. `owner_goals` counts toward neither. [3]
 7. Show-if: `paid_channels` and `paid_budget` need `marketing_mix` of "Mostly organic with some paid" or more paid. `supply_chain` needs Product-based or Mix. `client_length` needs Service-based. `successor_dev` and `valued_recently` follow `exit_intent`. `earnings_type` needs an EBITDA figure. `real_estate_value` and `rent_gap` follow `real_estate`. Each respondent sees 9 Operations questions. [5]
 8. Multi-owner wording: when `owners` is Two, Three or more, or Multiple plus investors, use `multiOwner.text` and `multiOwner.options[index]` where present. [5]
-9. Contact gate: name and company 2 or more characters, phone 10 digits (a leading 1 is allowed), email with a full domain. Nothing but the form shows until all four are valid. Field names are `name`, `company`, `phone`, `email`. Company is an addition to the docx. [Change log]
-10. Ballpark value: only if EBITDA is entered and not above revenue. BizComps and the revenue cross-check run only when an actual revenue figure (Q77) is entered. With none, they are left out of the calculation and the summary, and the range uses IBBA alone. Two multiples (IBBA by EBITDA band; BizComps by sales, only under $2M of earnings), center = average, range = min(center x 0.75, lowest source) to max(center x 1.25, highest source), then the industry adjustment, then the key-person discount from the owner-dependence score. The screen shows two ranges and one Readiness Gap line with no figures. The revenue-based check figure goes to the team email only. [4]
+9. Contact gate: name and company 2 or more characters, phone 10 digits (a leading 1 is allowed), email with a full domain. Nothing but the form shows until all four are valid. Field names are `name`, `company`, `phone`, `email`. Company is required everywhere: the form, the database, ClickUp and both emails. [Change log; decision December 10]
+10. Ballpark value: only if EBITDA is entered and not above revenue. BizComps picks its bucket from the actual revenue figure (Q77) if entered, otherwise from the middle of the revenue range (Q4; for "Over $50M", its $50M floor). The revenue cross-check runs only when an actual revenue figure is entered. Two multiples (IBBA by EBITDA band; BizComps by sales, only under $2M of earnings), center = average, range = min(center x 0.75, lowest source) to max(center x 1.25, highest source), then the industry adjustment, then the key-person discount from the owner-dependence score. The screen shows two ranges and one Readiness Gap line with no figures. The revenue-based check figure goes to the team email only. [4]
 
 ## Submission workflow (Option A)
 
@@ -79,8 +79,9 @@ No dollar figures (EBITDA, value) go into ClickUp. Env var: `CLICKUP_LEADS_LIST_
 - Eight categories, not seven. Sales 8 and Marketing 7 weights approved for now.
 - Rounding stays as built: tier from the unrounded score.
 - The prospect email carries score, tier and priorities only. The ballpark value stays off it.
-- Company is a required contact field.
-- No revenue figure entered: BizComps and the cross-check are omitted. The "top of the revenue range" check that EBITDA cannot exceed revenue still uses the range from Q4. Tell me if that should go too.
+- Company is a required contact field everywhere. The docx now says so too.
+- BizComps follows the docx: with no actual revenue figure it uses the middle of the revenue range. This replaces the earlier decision to leave it out. The cross-check still needs an actual figure. The "EBITDA cannot exceed revenue" check uses the top of the Q4 range when no figure is entered.
+- Results are emailed from the server (`email_prospect` and `notify_team`), not through a draft in the visitor's own mail app as the docx describes.
 - No other working rules yet.
 
 ## Still open, low risk
