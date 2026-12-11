@@ -118,5 +118,15 @@
  "headings": {
   "top": "Your top 3 priorities",
   "room": "Where there's still room to tighten"
+ },
+ "result": {
+  "_note": "Results page and prospect email wording added December 10, written by Claude Code from the user's direction; not in the docx.",
+  "prospectSubject": "Your Heartland Readiness Assessment results",
+  "valueHeading": "What the gaps could mean for value",
+  "valueIntro": "These ranges show how the gaps this assessment found could affect what a buyer would pay. The same gaps usually cost time and money day to day, sale or no sale.",
+  "todayLabel": "Estimated value today",
+  "closedLabel": "Value with the gaps closed",
+  "gapLine": "The difference between the two ranges is your Readiness Gap: value at risk at a sale until those gaps are closed. Working out which to close first, and how, is what the Growth & Readiness Session is for.",
+  "disclaimer": "This is not an appraisal or a formal valuation. It is a ballpark built from your answers, your industry and published deal data, to show where gaps in how the business runs could lower its price at a sale or cost it efficiency today. Actual prices vary with the buyer, the deal terms and the market."
  }
 }

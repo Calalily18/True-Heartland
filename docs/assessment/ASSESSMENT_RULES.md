@@ -82,6 +82,8 @@ No dollar figures (EBITDA, value) go into ClickUp. Env var: `CLICKUP_LEADS_LIST_
 - Company is a required contact field everywhere. The docx now says so too.
 - BizComps follows the docx: with no actual revenue figure it uses the middle of the revenue range. This replaces the earlier decision to leave it out. The cross-check still needs an actual figure. The "EBITDA cannot exceed revenue" check uses the top of the Q4 range when no figure is entered.
 - Results are emailed from the server (`email_prospect` and `notify_team`), not through a draft in the visitor's own mail app as the docx describes.
+- `team_roles` ("Which of these roles exist… Select all that apply") is multi-select, as its wording says. `questions.json` had it as a single choice. It is unscored, so no score changes.
+- Results page and prospect email wording not in the docx lives in `content.json` under `result`: the email subject, the value heading and intro, the two range labels, the Readiness Gap line, and the disclaimer. The disclaimer frames the value section as a ballpark of how operational gaps could lower the price at a sale or cost efficiency today, not an appraisal.
 - No other working rules yet.
 
 ## Still open, low risk
