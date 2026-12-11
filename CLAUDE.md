@@ -18,7 +18,7 @@ Marketing site for True Heartland Consulting, with an assessment tool today and 
 - `sanity/` content schema and Studio config
 - `supabase/migrations/` every database change, as a migration file
 - `e2e/` browser smoke tests
-- `public/assessment.html` the Readiness Assessment, served at `/assessment`; self-contained, scoring runs in the browser and nothing is stored. Its copy and scoring are code, not Sanity content.
+- `app/(assessment)/` the True Heartland Readiness Assessment (served at `/` while `lib/siteMode.ts` says so) and its result pages. Questions come from `lib/assessment/questions.json`; scoring runs on the server (`/api/assessment/submit`). Its copy and scoring are code, not Sanity content.
 - Home-page sections: one Sanity type per section in `sanity/schemaTypes/blocks/`, rendered by `app/(marketing)/_components/sections/`
 
 ## Commands

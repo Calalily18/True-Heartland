@@ -122,7 +122,7 @@ test("value gates: EBITDA above revenue, no EBITDA, rent wipes out earnings", ()
   const ind = { name: "Other", adj: 0 };
   assert.equal(valueRange({ industry: ind, ownerDependencePct: 50 }).shown, false);
   assert.equal(valueRange({ ebitda: 5e6, revenueActual: 4e6, industry: ind, ownerDependencePct: 50 }).shown, false);
-  assert.equal(valueRange({ ebitda: 300000, revenueRangeIdx: 0, realEstateIdx: 1, rentGap: 400000, industry: ind, ownerDependencePct: 50 }).shown, false);
+  assert.equal(valueRange({ ebitda: 300000, revenueActual: 900000, realEstateIdx: 1, rentGap: 400000, industry: ind, ownerDependencePct: 50 }).shown, false);
 });
 
 test("at $2M+ only IBBA applies; 85%+ owner independence means no discount", () => {
@@ -139,21 +139,18 @@ test("contact gate", () => {
   assert.deepEqual(Object.keys(bad.errors).sort(), ["company", "email", "name", "phone"]);
 });
 
-test("no revenue figure entered: BizComps uses the middle of the revenue range; no cross-check", () => {
+test("no revenue figure entered: no valuation at all, whatever the revenue range", () => {
   const ind = { name: "Other", adj: 0 };
-  // $2.5M to $5M: middle $3.75M, over $700K, so BizComps 2.16x. Center (3.0 + 2.16) / 2 = 2.58x.
-  const v = valueRange({ ebitda: 800000, revenueRangeIdx: 2, industry: ind, ownerDependencePct: 50 });
-  assert.ok(v.shown);
-  near(v.multipleLow!, 2.58 * 0.75, 0.0001); near(v.multipleHigh!, 2.58 * 1.25, 0.0001);
-  assert.equal(v.revenueBased, undefined);
-  assert.deepEqual(v.notes, []);
-  // Under $1M: middle $500K, so BizComps 1.61x. IBBA 2.0x. Center 1.805x.
-  const s = valueRange({ ebitda: 300000, revenueRangeIdx: 0, industry: ind, ownerDependencePct: 50 });
-  near(s.multipleLow!, 1.805 * 0.75, 0.0001); near(s.multipleHigh!, 1.805 * 1.25, 0.0001);
-  // Over $50M has no top: its floor is used, so BizComps 2.16x. IBBA 3.3x.
-  const b = valueRange({ ebitda: 1.5e6, revenueRangeIdx: 8, industry: ind, ownerDependencePct: 50 });
-  near(b.multipleLow!, 2.73 * 0.75, 0.0001); near(b.multipleHigh!, 2.73 * 1.25, 0.0001);
-  // No revenue at all: IBBA alone.
-  const n = valueRange({ ebitda: 800000, industry: ind, ownerDependencePct: 50 });
-  near(n.multipleLow!, 3.0 * 0.75, 0.0001); near(n.multipleHigh!, 3.0 * 1.25, 0.0001);
+  for (const idx of [0, 2, 8]) {
+    const v = valueRange({ ebitda: 800000, revenueRangeIdx: idx, industry: ind, ownerDependencePct: 50 });
+    assert.equal(v.shown, false); assert.equal(v.reason, "no revenue entered");
+    assert.equal(v.closedLow, undefined); assert.equal(v.revenueBased, undefined);
+  }
+  assert.equal(valueRange({ ebitda: 800000, revenueActual: 0, industry: ind, ownerDependencePct: 50 }).shown, false);
+});
+
+test("priorities heading always says top 3", () => {
+  const few = qs.filter((q) => q.category === "Legal & Risk" || q.category === "Marketing");
+  const a = Object.fromEntries(few.filter((q) => q.scored).map((q) => [q.ref, 0]));
+  assert.equal(scoreAssessment(few, a).priorities.heading, "Your top 3 priorities");
 });

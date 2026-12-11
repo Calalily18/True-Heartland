@@ -112,7 +112,7 @@
   "contactNote": "All four are required to see your results. A True Heartland advisor may follow up by phone or email about them.",
   "button": "Email my results to True Heartland",
   "subject": "Heartland Readiness results: {name}",
-  "opening": "Hello True Heartland team, I just completed the Heartland Readiness Assessment and would like to talk through my results.",
+  "opening": "Hello True Heartland team, I just completed the True Heartland Readiness Assessment and would like to talk through my results.",
   "closing": "Thank you,"
  },
  "headings": {
@@ -121,7 +121,7 @@
  },
  "result": {
   "_note": "Results page and prospect email wording added December 10, written by Claude Code from the user's direction; not in the docx.",
-  "prospectSubject": "Your Heartland Readiness Assessment results",
+  "prospectSubject": "Your True Heartland Readiness Assessment results",
   "valueHeading": "What the gaps could mean for value",
   "valueIntro": "These ranges show how the gaps this assessment found could affect what a buyer would pay. The same gaps usually cost time and money day to day, sale or no sale.",
   "todayLabel": "Estimated value today",

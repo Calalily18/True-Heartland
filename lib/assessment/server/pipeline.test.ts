@@ -99,7 +99,7 @@ test("the prospect email carries score, tier and priorities, and no dollar figur
   const s = saved();
   const m = prospectEmail(s, "https://calendar.example.test/book", content.result.prospectSubject);
   assert.deepEqual(m.to, ["test@example.com"]);
-  assert.equal(m.subject, "Your Heartland Readiness Assessment results");
+  assert.equal(m.subject, "Your True Heartland Readiness Assessment results");
   assert.match(m.text, new RegExp(`${s.result.score} out of 100`));
   assert.ok(m.text.includes(s.result.tierName) && m.text.includes(s.result.priorities.list[0].category));
   assert.ok(!DOLLARS.test(m.text.replace(s.result.revenueRange ?? "", "")), m.text);

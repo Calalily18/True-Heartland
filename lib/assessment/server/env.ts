@@ -12,6 +12,10 @@ function need(...names: string[]): string[] {
   return names.map((n) => process.env[n] as string);
 }
 
+/** Ryan's Google Calendar booking page. ASSESSMENT_BOOKING_URL overrides it. */
+export const DEFAULT_BOOKING_URL = "https://calendar.app.google/HdcH3pFr1nCpMCVq6";
+export const bookingUrl = () => process.env.ASSESSMENT_BOOKING_URL || DEFAULT_BOOKING_URL;
+
 export const env = {
   supabase: () => {
     const [url, key] = need("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY");
@@ -27,7 +31,7 @@ export const env = {
       // A "send as" alias set up in Gmail, or the mailbox itself.
       from: process.env.ASSESSMENT_EMAIL_FROM || `True Heartland Consulting <${user}>`,
       team: team.split(",").map((s) => s.trim()).filter(Boolean),
-      bookingUrl: process.env.ASSESSMENT_BOOKING_URL || "",
+      bookingUrl: bookingUrl(),
     };
   },
   clickup: () => {
