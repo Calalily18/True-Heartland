@@ -5,7 +5,6 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { SERVICE_QUERY, SERVICE_SLUGS_QUERY } from "@/sanity/lib/queries";
 import { RichText } from "../../_components/RichText";
 import { buildMetadata } from "../../_lib/metadata";
-import { redirectIfComingSoon } from "../../_lib/comingSoon";
 
 // Cache Components needs at least one param at build time; the placeholder renders a 404.
 const PLACEHOLDER = "__none__";
@@ -27,7 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
-  await redirectIfComingSoon();
   const { slug } = await params;
   if (slug === PLACEHOLDER) notFound();
 

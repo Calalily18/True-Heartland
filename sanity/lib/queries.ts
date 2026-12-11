@@ -8,7 +8,6 @@ export const SETTINGS_QUERY = defineQuery(`
     headerCta,
     contactEmail,
     footerText,
-    comingSoon{ enabled, heading, message, cta{ label, href } }
   }
 `);
 

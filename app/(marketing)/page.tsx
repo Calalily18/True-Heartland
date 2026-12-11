@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
 import { sanityFetch } from "@/sanity/lib/fetch";
-import { HOME_PAGE_QUERY, SETTINGS_QUERY } from "@/sanity/lib/queries";
-import { ComingSoon } from "./_components/ComingSoon";
+import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
 import { PageBuilder } from "./_components/PageBuilder";
 import { buildMetadata } from "./_lib/metadata";
 
+// Not shown while ASSESSMENT_HOME is on (lib/siteMode.ts): / serves the assessment instead.
 // Services and team members appear on the home page, so their changes refresh it too.
 const HOME_TAGS = ["homePage", "service", "teamMember"];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await sanityFetch({ query: SETTINGS_QUERY, tags: ["siteSettings"], stega: false });
-  if (settings?.comingSoon?.enabled) return buildMetadata({ title: settings.comingSoon.heading });
   const home = await sanityFetch({ query: HOME_PAGE_QUERY, tags: HOME_TAGS, stega: false });
   return buildMetadata({ seo: home?.seo });
 }
 
 export default async function HomePage() {
-  const settings = await sanityFetch({ query: SETTINGS_QUERY, tags: ["siteSettings"] });
-  if (settings?.comingSoon?.enabled) {
-    return <ComingSoon content={settings.comingSoon} contactEmail={settings.contactEmail} />;
-  }
-
   const home = await sanityFetch({ query: HOME_PAGE_QUERY, tags: HOME_TAGS });
 
   if (!home?.sections?.length) {

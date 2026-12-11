@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { SETTINGS_QUERY } from "@/sanity/lib/queries";
+import { ASSESSMENT_HOME } from "@/lib/siteMode";
+import { BrandLogo } from "./_components/BrandLogo";
 import { CtaLink } from "./_components/CtaLink";
 import { DraftModeTools } from "./_components/DraftModeTools";
 import "../globals.css";
@@ -19,20 +21,16 @@ export default async function MarketingLayout({ children }: { children: React.Re
     currentYear(),
   ]);
   const siteName = settings?.title || "True Heartland Consulting";
-  // "True Heartland Consulting" shows its last word in the accent color.
-  const nameWords = siteName.split(" ");
-  const lastWord = nameWords.length > 1 ? nameWords.pop() : null;
-  // The Coming Soon page carries its own logo, and every menu link would redirect to the assessment.
-  const comingSoon = Boolean(settings?.comingSoon?.enabled);
 
   return (
     <>
-      {!comingSoon && (
       <header className="site">
         <nav className="wrap site-nav" aria-label="Main">
-          <Link href="/" className="brand">
-            {nameWords.join(" ")} {lastWord && <span>{lastWord}</span>}
+          <Link href="/" className="brand-logo">
+            <BrandLogo alt={siteName} priority />
           </Link>
+          {/* While the assessment is the home page, every menu link would redirect to it. */}
+          {!ASSESSMENT_HOME && (
           <ul className="nav-links">
             {settings?.navigation?.map((item) => (
               <li key={item._key}>
@@ -45,9 +43,9 @@ export default async function MarketingLayout({ children }: { children: React.Re
               </li>
             )}
           </ul>
+          )}
         </nav>
       </header>
-      )}
       <main id="main">{children}</main>
       <footer className="site-foot">
         <div className="wrap foot-inner">
