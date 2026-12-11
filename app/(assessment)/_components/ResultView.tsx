@@ -195,7 +195,7 @@ function ValueBlock({ v }: { v: Extract<PublicResult["value"], { shown: true }> 
   );
 }
 
-export function ResultView({ r, firstName, bookingUrl }: { r: PublicResult; firstName?: string; bookingUrl?: string }) {
+export function ResultView({ r, firstName, bookingUrl }: { r: PublicResult; firstName?: string; bookingUrl: string }) {
   const tier = tierClass(r.tier);
   return (
     <div className="result-panel">
@@ -254,7 +254,7 @@ export function ResultView({ r, firstName, bookingUrl }: { r: PublicResult; firs
         <b>What happens next.</b> These results are the starting point, and a copy is on its way to your inbox. The Discovery Call is a deep dive on the areas that matter most for your business, starting with your top priorities above. If it looks like a fit, we build your written Growth &amp; Readiness Blueprint with you in a free 2-hour Growth &amp; Readiness Session. The Blueprint is yours to keep.
       </p>
       <div className="result-actions">
-        <a className="btn-primary-lg" href={bookingUrl || "mailto:info@trueheartlandconsulting.com?subject=Discovery%20Call"}>Book a Discovery Call</a>
+        <a className="btn-primary-lg" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a Discovery Call</a>
         <Link className="btn-tertiary" href="/">Retake</Link>
       </div>
     </div>

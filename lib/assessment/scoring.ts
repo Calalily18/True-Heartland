@@ -114,8 +114,7 @@ export function priorities(qs: Question[], a: Answers, cats: CategoryResult[]) {
       lines: pick.map((s) => s.q.options[s.idx].priorityLine ?? ""),
     };
   });
-  // The count follows the list, so fewer qualifying categories never read as "top 3" (docx v4, Ryan's page).
-  const heading = list.length && list[0].pct < 2 / 3 ? `Your top ${list.length} priorities` : "Where there's still room to tighten";
+  const heading = list.length && list[0].pct < 2 / 3 ? "Your top 3 priorities" : "Where there's still room to tighten";
   return { heading, list };
 }
 
@@ -149,9 +148,6 @@ export interface ValueInputs {
   realEstateIdx?: number; realEstateValue?: number; rentGap?: number;
   hardAssets?: number; debt?: number; ownerDependencePct: number | null;
 }
-const REVENUE_RANGES: Array<[number, number]> = [
-  [0, 1e6], [1e6, 2.5e6], [2.5e6, 5e6], [5e6, 1e7], [1e7, 2e7], [2e7, 3e7], [3e7, 4e7], [4e7, 5e7], [5e7, Infinity],
-];
 const ibba = (e: number) => (e < 5e5 ? 2.0 : e < 1e6 ? 3.0 : e < 2e6 ? 3.3 : e < 5e6 ? 4.1 : 5.5);
 const bizcomps = (rev: number) => (rev <= 3e5 ? 1.52 : rev <= 7e5 ? 1.61 : 2.16);
 function keyPersonRange(pct: number): [number, number] | null {
@@ -179,16 +175,12 @@ export function valueRange(i: ValueInputs): ValueResult {
   const notes: string[] = [];
   const none = (reason: string): ValueResult => ({ shown: false, reason, notes });
   if (!i.ebitda || i.ebitda <= 0) return none("no EBITDA entered");
+  // No revenue figure, no valuation: nothing revenue- or value-related is calculated (decision, December 11).
+  if (!i.revenueActual || i.revenueActual <= 0) return none("no revenue entered");
 
-  const rng = i.revenueRangeIdx != null ? REVENUE_RANGES[i.revenueRangeIdx] : undefined;
-  // Revenue for the BizComps bucket and the revenue cross-check: the figure entered, otherwise the middle
-  // of the revenue range (docx v4, Section 4). "Over $50M" has no top, so $60M is used, as on Ryan's page.
-  const rev = i.revenueActual && i.revenueActual > 0
-    ? i.revenueActual
-    : rng ? (Number.isFinite(rng[1]) ? (rng[0] + rng[1]) / 2 : 6e7) : undefined;
+  const rev = i.revenueActual;
   const salesForBizComps = rev;
-  const revCeiling = i.revenueActual ?? rng?.[1];
-  if (revCeiling != null && i.ebitda > revCeiling) return none("EBITDA is higher than revenue");
+  if (i.ebitda > rev) return none("EBITDA is higher than revenue");
 
   // Rent: owned or below-market related-party property overstates earnings.
   let e = i.ebitda;
@@ -200,7 +192,7 @@ export function valueRange(i: ValueInputs): ValueResult {
   if (e <= 0) return none("EBITDA is zero or less after market rent");
 
   const sources = [ibba(e)];
-  if (e < 2e6 && salesForBizComps != null) sources.push(bizcomps(salesForBizComps));
+  if (e < 2e6) sources.push(bizcomps(salesForBizComps));
   const center = sources.reduce((t, x) => t + x, 0) / sources.length;
   const lo = Math.min(center * 0.75, ...sources);
   const hi = Math.max(center * 1.25, ...sources);
@@ -220,7 +212,7 @@ export function valueRange(i: ValueInputs): ValueResult {
   if (i.earningsType === 0 && e >= 2e6) notes.push("The real range likely sits lower: this size band is usually priced on EBITDA after a market-rate salary.");
   if (i.earningsType === 1 && e < 2e6) notes.push("The real range likely sits higher: this size band is usually priced on SDE, which adds owner pay back.");
 
-  if (e < 2e6 && rev != null) {
+  if (e < 2e6) {
     res.revenueBased = rev * 0.44;
     const mid = e * center * k;
     if (Math.max(mid / res.revenueBased, res.revenueBased / mid) > 1.6)

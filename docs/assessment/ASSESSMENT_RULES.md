@@ -80,7 +80,9 @@ No dollar figures (EBITDA, value) go into ClickUp. Env var: `CLICKUP_LEADS_LIST_
 - Rounding stays as built: tier from the unrounded score.
 - The prospect email carries score, tier and priorities only. The ballpark value stays off it.
 - Company is a required contact field everywhere. The docx now says so too.
-- BizComps and the revenue cross-check follow docx v4: with no actual revenue figure both use the middle of the revenue range, and "Over $50M" counts as $60M (December 11). The "EBITDA cannot exceed revenue" check uses the top of the Q4 range when no figure is entered.
+- No revenue figure, no valuation (December 11, replaces the midpoint rule): the value range, BizComps, the revenue cross-check and every other revenue or value calculation run only when both EBITDA and an actual revenue figure are entered. The revenue range question alone never produces a value.
+- The priorities heading always reads "Your top 3 priorities".
+- "Book a Discovery Call" and the prospect email link to Ryan's booking page, https://calendar.app.google/HdcH3pFr1nCpMCVq6 (`ASSESSMENT_BOOKING_URL` can override it).
 - Results are emailed from the server (`email_prospect` and `notify_team`), not through a draft in the visitor's own mail app as the docx describes.
 - `team_roles` ("Which of these roles exist… Select all that apply") is multi-select, as its wording says. `questions.json` had it as a single choice. It is unscored, so no score changes.
 - Results page and prospect email wording not in the docx lives in `content.json` under `result`: the email subject, the value heading and intro, the two range labels, the Readiness Gap line, and the disclaimer. The disclaimer frames the value section as a ballpark of how operational gaps could lower the price at a sale or cost efficiency today, not an appraisal.
@@ -91,12 +93,12 @@ No dollar figures (EBITDA, value) go into ClickUp. Env var: `CLICKUP_LEADS_LIST_
 The docx in `docs/assessment/` is now version 4, from Ryan, with his branded page. It was written from his own copy, so three points revert decisions already made. The code keeps the decisions, and they win over v4:
 
 - Contact: four fields (name, company, phone, email), all required. v4 says three.
-- Results are emailed from the server. v4 still describes the draft-email button, which the site does not have.
+- Results are emailed from the server. The page shows no draft-email button. v4 still describes one.
 - Eight categories, and a category drops out when every answer in it is Not applicable. v4 Section 2 still says "all seven categories always apply".
 
-Taken from v4: the name "The True Heartland Readiness Assessment"; the opening screen copy (Section 7, with company added to the small print); the brand colours and fonts, light only; the full breakdown and the team email's category list run lowest score first; the priorities heading counts the categories listed ("Your top 2 priorities" when only two qualify); the revenue cross-check runs on the range midpoint when no figure is entered.
+Taken from v4: the name "The True Heartland Readiness Assessment"; the opening screen copy (Section 7, with company added to the small print); the brand colours and fonts, light only; the full breakdown and the team email's category list run lowest score first.
 
-The page lives in `app/(assessment)/`. Questions come from `questions.json`, the browser sends answer positions to `/api/assessment/submit`, and the result page renders what the server scored. "Book a Discovery Call" uses `ASSESSMENT_BOOKING_URL`, or an email to info@ until that is set.
+The page lives in `app/(assessment)/`. Questions come from `questions.json`, the browser sends answer positions to `/api/assessment/submit`, and the result page renders what the server scored.
 
 ## Still open, low risk
 

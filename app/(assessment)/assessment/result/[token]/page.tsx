@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { db } from "@/lib/assessment/server/db";
+import { bookingUrl } from "@/lib/assessment/server/env";
 import type { Evaluation } from "@/lib/assessment/server/evaluate";
 import { publicResult } from "@/lib/assessment/server/publicResult";
 import { ResultView } from "../../../_components/ResultView";
@@ -24,7 +25,7 @@ async function Result({ params }: { params: Promise<{ token: string }> }) {
     <ResultView
       r={publicResult(data.result as Evaluation)}
       firstName={firstName}
-      bookingUrl={process.env.ASSESSMENT_BOOKING_URL || undefined}
+      bookingUrl={bookingUrl()}
     />
   );
 }

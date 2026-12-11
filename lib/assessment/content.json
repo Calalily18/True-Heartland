@@ -116,7 +116,7 @@
   "closing": "Thank you,"
  },
  "headings": {
-  "top": "Your top {n} priorities",
+  "top": "Your top 3 priorities",
   "room": "Where there's still room to tighten"
  },
  "result": {

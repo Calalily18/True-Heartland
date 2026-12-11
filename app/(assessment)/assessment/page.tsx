@@ -26,7 +26,7 @@ function sampleResult(): PublicResult {
     "Marketing": 0.82, "Operations & Systems": 0.22, "People & Culture": 0.28,
     "Legal & Risk": 0.3, "Growth & Exit Planning": 0.78,
   };
-  const a: Answers = { ebitda: 900000, revenue_range: 2, industry: 0, model: 1 };
+  const a: Answers = { ebitda: 900000, revenue_actual: 4000000, revenue_range: 2, industry: 0, model: 1 };
   qs.forEach((q, i) => {
     if (!q.scored || !q.category) return;
     const f = Math.max(0, Math.min(1, (target[q.category] ?? 0.5) + (((i * 7) % 5) - 2) * 0.12));
@@ -74,7 +74,7 @@ function Intro() {
           <div className="ov-card"><h3>What you get</h3><ul>
             <li>A Readiness Score across eight areas, from leadership and financials to sales, operations and legal</li>
             <li>Your top priorities, ranked by what costs you the most in value and leverage</li>
-            <li>A ballpark value range, if you share your earnings, and what the gaps cost you</li>
+            <li>A ballpark value range, if you share your earnings and revenue, and what the gaps cost you</li>
           </ul></div>
           <div className="ov-card"><h3>Who it is for</h3><ul>
             <li>Owners who want a more profitable, simpler business</li>
