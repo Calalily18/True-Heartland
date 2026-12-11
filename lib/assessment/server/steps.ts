@@ -3,7 +3,7 @@ import content from "../content.json";
 import { db } from "./db";
 import { env, siteUrl } from "./env";
 import type { Contact, Evaluation } from "./evaluate";
-import { clickupTask, prospectEmail, teamEmail, type Email, type Saved } from "./messages";
+import { clickupTask, prospectEmail, teamEmail, withoutPhoneField, type Email, type Saved } from "./messages";
 
 export const STEPS = ["email_prospect", "clickup_lead", "notify_team"] as const;
 export type Step = (typeof STEPS)[number];
@@ -24,19 +24,28 @@ async function sendMail(m: Email) {
   await transport.sendMail({ from: g.from, to: m.to, replyTo: m.replyTo, subject: m.subject, text: m.text, html: m.html });
 }
 
-async function createClickupTask(saved: Saved) {
-  const c = env.clickup();
-  const res = await fetch(`https://api.clickup.com/api/v2/list/${encodeURIComponent(c.listId)}/task`, {
+async function postClickupTask(listId: string, token: string, task: unknown) {
+  return fetch(`https://api.clickup.com/api/v2/list/${encodeURIComponent(listId)}/task`, {
     method: "POST",
-    headers: { Authorization: c.token, "Content-Type": "application/json" },
-    body: JSON.stringify(clickupTask(saved, c.assignees)),
+    headers: { Authorization: token, "Content-Type": "application/json" },
+    body: JSON.stringify(task),
     signal: AbortSignal.timeout(15_000),
   });
-  if (!res.ok) {
-    // ClickUp's error body names the problem (field, list, auth); it never echoes our payload's values back.
-    const body = (await res.text()).slice(0, 300);
-    throw new Error(`ClickUp ${res.status}: ${body}`);
+}
+
+async function createClickupTask(saved: Saved) {
+  const c = env.clickup();
+  const task = clickupTask(saved, c.assignees);
+  let res = await postClickupTask(c.listId, c.token, task);
+  let body = res.ok ? "" : (await res.text()).slice(0, 300);
+  // ClickUp rejects phone numbers it considers invalid (FIELD_016). The number is also in the
+  // description, so create the lead without the phone field rather than lose it.
+  if (res.status === 400 && body.includes("FIELD_016")) {
+    res = await postClickupTask(c.listId, c.token, withoutPhoneField(task));
+    body = res.ok ? "" : (await res.text()).slice(0, 300);
   }
+  // ClickUp's error body names the problem (field, list, auth); it never echoes our payload's values back.
+  if (!res.ok) throw new Error(`ClickUp ${res.status}: ${body}`);
 }
 
 async function perform(step: Step, row: SubmissionRow) {

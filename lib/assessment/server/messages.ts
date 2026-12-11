@@ -183,3 +183,8 @@ export function clickupTask(s: Saved, assignees: number[]) {
   if (r.goal) fields.push({ id: CLICKUP_FIELDS.goal, value: r.goal });
   return { name: c.company, description, assignees, custom_fields: fields };
 }
+
+/** The same task without the phone custom field, for when ClickUp rejects the number. */
+export function withoutPhoneField<T extends { custom_fields: { id: string }[] }>(task: T): T {
+  return { ...task, custom_fields: task.custom_fields.filter((f) => f.id !== CLICKUP_FIELDS.contactPhone) };
+}

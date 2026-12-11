@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { isShown, type Answers, type Question } from "../scoring.ts";
 import { evaluate, parseSubmission, type Content } from "./evaluate.ts";
-import { clickupTask, prospectEmail, teamEmail, type Saved } from "./messages.ts";
+import { CLICKUP_FIELDS, clickupTask, prospectEmail, teamEmail, withoutPhoneField, type Saved } from "./messages.ts";
 import { publicResult } from "./publicResult.ts";
 
 const qs: Question[] = JSON.parse(readFileSync(new URL("../questions.json", import.meta.url), "utf8"));
@@ -139,4 +139,13 @@ test("the public result leaves out the gap figures and the revenue-based check",
   const json = JSON.stringify(r);
   assert.ok(!json.includes("gapLow") && !json.includes("gapHigh") && !json.includes("revenueBased"));
   assert.ok(r.value.shown && r.value.todayLow > 0);
+});
+
+test("withoutPhoneField drops only the phone field; the number stays in the description", () => {
+  const task = clickupTask(saved(), [1]);
+  const trimmed = withoutPhoneField(task);
+  assert.equal(trimmed.custom_fields.length, task.custom_fields.length - 1);
+  assert.ok(!trimmed.custom_fields.some((f) => f.id === CLICKUP_FIELDS.contactPhone));
+  assert.equal(trimmed.description, task.description);
+  assert.match(trimmed.description, /\(\d{3}\) \d{3}-\d{4}/);
 });
