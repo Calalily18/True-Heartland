@@ -3,12 +3,14 @@ import Link from "next/link";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { SERVICES_QUERY } from "@/sanity/lib/queries";
 import { buildMetadata } from "../_lib/metadata";
+import { redirectIfComingSoon } from "../_lib/comingSoon";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({ title: "Services" });
 }
 
 export default async function ServicesPage() {
+  await redirectIfComingSoon();
   const services = await sanityFetch({ query: SERVICES_QUERY, tags: ["service"] });
 
   return (

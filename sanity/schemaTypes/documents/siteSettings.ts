@@ -39,6 +39,38 @@ export const siteSettings = defineType({
       validation: (rule) => rule.email(),
     }),
     defineField({ name: "footerText", type: "text", rows: 2 }),
+    defineField({
+      name: "comingSoon",
+      title: "Coming Soon page",
+      type: "object",
+      description:
+        "While this is on, the home page shows the logo and this message, and every other page goes to the Readiness Assessment. Your other pages stay saved for relaunch.",
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({
+          name: "enabled",
+          title: "Show the Coming Soon page",
+          type: "boolean",
+          initialValue: false,
+        }),
+        defineField({
+          name: "heading",
+          type: "string",
+          validation: (rule) =>
+            rule.custom((value, context) => {
+              const parent = context.parent as { enabled?: boolean } | undefined;
+              return parent?.enabled && !value ? "Add a heading before turning this on" : true;
+            }),
+        }),
+        defineField({ name: "message", type: "text", rows: 4 }),
+        defineField({
+          name: "cta",
+          title: "Button",
+          type: "callToAction",
+          description: 'For example "Take the Readiness Assessment", linking to /assessment.',
+        }),
+      ],
+    }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
 });

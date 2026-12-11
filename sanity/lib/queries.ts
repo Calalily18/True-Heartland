@@ -7,7 +7,8 @@ export const SETTINGS_QUERY = defineQuery(`
     navigation[]{ _key, label, href },
     headerCta,
     contactEmail,
-    footerText
+    footerText,
+    comingSoon{ enabled, heading, message, cta{ label, href } }
   }
 `);
 
