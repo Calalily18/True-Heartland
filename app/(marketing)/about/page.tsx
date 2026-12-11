@@ -4,7 +4,6 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { ABOUT_PAGE_QUERY } from "@/sanity/lib/queries";
 import { RichText } from "../_components/RichText";
 import { buildMetadata } from "../_lib/metadata";
-import { redirectIfComingSoon } from "../_lib/comingSoon";
 
 const ABOUT_TAGS = ["aboutPage"];
 
@@ -14,7 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  await redirectIfComingSoon();
   const about = await sanityFetch({ query: ABOUT_PAGE_QUERY, tags: ABOUT_TAGS });
   if (!about) notFound();
 

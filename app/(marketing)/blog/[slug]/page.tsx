@@ -8,7 +8,6 @@ import { POST_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 import { RichText } from "../../_components/RichText";
 import { formatDate } from "../../_lib/format";
 import { buildMetadata } from "../../_lib/metadata";
-import { redirectIfComingSoon } from "../../_lib/comingSoon";
 
 // Cache Components needs at least one param at build time; the placeholder renders a 404.
 const PLACEHOLDER = "__none__";
@@ -33,7 +32,6 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
-  await redirectIfComingSoon();
   const { slug } = await params;
   if (slug === PLACEHOLDER) notFound();
 
