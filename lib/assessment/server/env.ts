@@ -38,6 +38,15 @@ export const env = {
   },
 };
 
+/** Every setting the pipeline needs. ASSESSMENT_EMAIL_FROM, ASSESSMENT_BOOKING_URL, CLICKUP_ASSIGNEE_IDS and SITE_URL are optional. */
+export const REQUIRED = [
+  "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "TURNSTILE_SECRET_KEY", "ASSESSMENT_HASH_SECRET", "CRON_SECRET",
+  "GMAIL_USER", "GMAIL_APP_PASSWORD", "ASSESSMENT_TEAM_EMAILS", "CLICKUP_API_TOKEN", "CLICKUP_LEADS_LIST_ID",
+] as const;
+
+/** Names (never values) of required settings this deployment is missing. */
+export const missingSettings = () => REQUIRED.filter((n) => !process.env[n]);
+
 /** Public address of this deployment, for result links in emails and ClickUp. */
 export function siteUrl(): string {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");

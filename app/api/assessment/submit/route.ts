@@ -3,7 +3,7 @@ import content from "@/lib/assessment/content.json";
 import questions from "@/lib/assessment/questions.json";
 import type { Question } from "@/lib/assessment/scoring";
 import { db } from "@/lib/assessment/server/db";
-import { NotConfiguredError } from "@/lib/assessment/server/env";
+import { missingSettings, NotConfiguredError } from "@/lib/assessment/server/env";
 import { evaluate, parseSubmission, type Content } from "@/lib/assessment/server/evaluate";
 import { clientIp, newToken, verifyCaptcha, withinRateLimit } from "@/lib/assessment/server/guards";
 import { publicResult } from "@/lib/assessment/server/publicResult";
@@ -63,7 +63,9 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     if (e instanceof NotConfiguredError) {
       console.error(`assessment: ${e.message}`);
-      return fail(500, "The assessment is not configured yet.");
+      // Previews (behind Vercel login) list the missing setting names to speed up setup. Never values.
+      const names = process.env.VERCEL_ENV === "production" ? undefined : { missing: missingSettings().join(", ") };
+      return fail(500, "The assessment is not configured yet.", names);
     }
     console.error("assessment: unexpected error", e instanceof Error ? e.name : "");
     return fail(500, "Something went wrong. Please try again.");
