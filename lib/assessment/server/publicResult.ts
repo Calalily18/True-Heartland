@@ -1,5 +1,8 @@
 import type { Evaluation } from "./evaluate.ts";
 
+/** Categories from lowest score to highest; ties keep the category order. */
+export const byLowest = <T extends { pct: number }>(cats: T[]): T[] => [...cats].sort((a, b) => a.pct - b.pct);
+
 /**
  * What the person who took the assessment may see: the screen result (docx Section 4).
  * Two value ranges and a Readiness Gap line without figures. The gap amounts and the
@@ -9,7 +12,8 @@ export function publicResult(r: Evaluation) {
   const v = r.value;
   return {
     score: r.score, tier: r.tier, tierName: r.tierName, tierDescription: r.tierDescription,
-    categories: r.categories.map(({ name, pct, tag }) => ({ name, pct, tag })),
+    // Lowest score first (docx v4, Section 7: full breakdown order).
+    categories: byLowest(r.categories).map(({ name, pct, tag }) => ({ name, pct, tag })),
     priorities: r.priorities,
     map: { zone: r.map.zone, text: r.map.text, growth: r.map.growth, capacity: r.map.capacity },
     goal: r.goal, nextSteps: r.nextSteps, industry: r.industry, industryNote: r.industryNote,

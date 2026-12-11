@@ -3,6 +3,7 @@
  * The prospect email and ClickUp never carry dollar figures; only the team email does.
  */
 import type { Contact, Evaluation } from "./evaluate.ts";
+import { byLowest } from "./publicResult.ts";
 
 export interface Saved { contact: Contact; result: Evaluation; link: string }
 export interface Email { to: string[]; subject: string; text: string; html: string; replyTo?: string }
@@ -45,7 +46,7 @@ export function prospectEmail(s: Saved, bookingUrl: string, subject: string): Em
   const text = [
     `Hi ${first},`,
     "",
-    `Thanks for taking the Heartland Readiness Assessment for ${s.contact.company}.`,
+    `Thanks for taking the True Heartland Readiness Assessment for ${s.contact.company}.`,
     "",
     `Your Readiness Score: ${r.score} out of 100`,
     `Tier ${r.tier}: ${r.tierName}`,
@@ -62,7 +63,7 @@ export function prospectEmail(s: Saved, bookingUrl: string, subject: string): Em
   ].join("\n");
   const html = htmlPage([
     `<p>Hi ${esc(first)},</p>`,
-    `<p>Thanks for taking the Heartland Readiness Assessment for ${esc(s.contact.company)}.</p>`,
+    `<p>Thanks for taking the True Heartland Readiness Assessment for ${esc(s.contact.company)}.</p>`,
     `<p style="font-size:15px;margin:20px 0 4px">Your Readiness Score</p>`,
     `<p style="font-size:40px;font-weight:bold;margin:0">${r.score}<span style="font-size:18px;font-weight:normal"> / 100</span></p>`,
     `<p style="margin:8px 0 0"><strong>Tier ${r.tier}: ${esc(r.tierName)}</strong></p>`,
@@ -107,10 +108,10 @@ export function teamEmail(s: Saved, team: string[], template: string): Email {
     ["Growth x Capacity", `${r.map.zone} (growth ${Math.round(r.map.growth)}, capacity ${Math.round(r.map.capacity)})`],
     ["Owner dependence", r.ownerDependence == null ? "n/a" : `${Math.round(r.ownerDependence)}`],
   ];
-  const cats = r.categories.map((k) => `${k.name}: ${pct(k.pct)} (${k.tag})`);
+  const cats = byLowest(r.categories).map((k) => `${k.name}: ${pct(k.pct)} (${k.tag})`);
   const value = valueLines(r);
   const text = [
-    "New Heartland Readiness Assessment submission.",
+    "New True Heartland Readiness Assessment submission.",
     "",
     ...facts.map(([k, v]) => `${k}: ${v}`),
     "",
@@ -125,7 +126,7 @@ export function teamEmail(s: Saved, team: string[], template: string): Email {
     `Result page: ${s.link}`,
   ].join("\n");
   const html = htmlPage([
-    `<p><strong>New Heartland Readiness Assessment submission.</strong></p>`,
+    `<p><strong>New True Heartland Readiness Assessment submission.</strong></p>`,
     `<table style="border-collapse:collapse">${facts.map(([k, v]) =>
       `<tr><td style="padding:3px 16px 3px 0;color:#5b6468">${esc(k)}</td><td style="padding:3px 0">${esc(v)}</td></tr>`).join("")}</table>`,
     `<h2 style="font-size:17px;margin-top:22px">${esc(r.priorities.heading)}</h2>`,
@@ -165,7 +166,7 @@ export function clickupTask(s: Saved, assignees: number[]) {
     top,
     "",
     "Categories",
-    ...r.categories.map((k) => `- ${k.name}: ${pct(k.pct)} (${k.tag})`),
+    ...byLowest(r.categories).map((k) => `- ${k.name}: ${pct(k.pct)} (${k.tag})`),
     "",
     `Result page: ${s.link}`,
   ].join("\n");

@@ -1861,16 +1861,3 @@ section.sec.hero {
 .brand-logo img { display: block; height: 52px; width: auto; }
 @media (max-width: 560px) { .brand-logo img { height: 42px; } }
 
-/* Assessment result page */
-.assessment-result h1 { font-size: clamp(3rem, 8vw, 4.5rem); margin: 0.2em 0 0; }
-.assessment-result .result-of { font-size: 0.4em; font-weight: 400; }
-.assessment-result h2 { margin-top: 2.2rem; }
-.result-priorities li { margin-bottom: 0.9rem; }
-.result-priorities ul { margin-top: 0.35rem; }
-.result-value { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.5rem; }
-.result-value dt { color: var(--ink-soft); }
-.result-value dd { margin: 0; font-weight: 600; }
-.result-note { font-size: 0.92rem; color: var(--ink-soft); }
-.result-table { border-collapse: collapse; width: 100%; max-width: 560px; }
-.result-table td { padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--line); }
-@media (max-width: 560px) { .result-value { grid-template-columns: 1fr; } .result-value dd { margin-bottom: 0.6rem; } }

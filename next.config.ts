@@ -10,11 +10,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
-  // The Readiness Assessment is a self-contained page in public/.
+  // While the assessment is the home page, "/" serves app/(assessment)/assessment.
   async rewrites() {
     return {
-      beforeFiles: ASSESSMENT_HOME ? [{ source: "/", destination: "/assessment.html" }] : [],
-      afterFiles: [{ source: "/assessment", destination: "/assessment.html" }],
+      beforeFiles: ASSESSMENT_HOME ? [{ source: "/", destination: "/assessment" }] : [],
+      afterFiles: [],
       fallback: [],
     };
   },

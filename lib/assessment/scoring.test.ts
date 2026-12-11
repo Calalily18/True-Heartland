@@ -139,21 +139,32 @@ test("contact gate", () => {
   assert.deepEqual(Object.keys(bad.errors).sort(), ["company", "email", "name", "phone"]);
 });
 
-test("no revenue figure entered: BizComps uses the middle of the revenue range; no cross-check", () => {
+test("no revenue figure entered: the middle of the revenue range feeds BizComps and the cross-check", () => {
   const ind = { name: "Other", adj: 0 };
   // $2.5M to $5M: middle $3.75M, over $700K, so BizComps 2.16x. Center (3.0 + 2.16) / 2 = 2.58x.
   const v = valueRange({ ebitda: 800000, revenueRangeIdx: 2, industry: ind, ownerDependencePct: 50 });
   assert.ok(v.shown);
   near(v.multipleLow!, 2.58 * 0.75, 0.0001); near(v.multipleHigh!, 2.58 * 1.25, 0.0001);
-  assert.equal(v.revenueBased, undefined);
-  assert.deepEqual(v.notes, []);
+  near(v.revenueBased!, 3.75e6 * 0.44, 1);               // midpoint x 0.44
+  assert.deepEqual(v.notes, []);                         // 2.064M vs 1.65M: within 1.6x
   // Under $1M: middle $500K, so BizComps 1.61x. IBBA 2.0x. Center 1.805x.
   const s = valueRange({ ebitda: 300000, revenueRangeIdx: 0, industry: ind, ownerDependencePct: 50 });
   near(s.multipleLow!, 1.805 * 0.75, 0.0001); near(s.multipleHigh!, 1.805 * 1.25, 0.0001);
-  // Over $50M has no top: its floor is used, so BizComps 2.16x. IBBA 3.3x.
+  // 541.5K from earnings vs 220K from revenue: more than 1.6x apart, so the soft note shows.
+  assert.ok(s.notes.some((x) => x.startsWith("Earnings and revenue point to different prices")));
+  // Over $50M has no top: $60M is used, so BizComps 2.16x. IBBA 3.3x.
   const b = valueRange({ ebitda: 1.5e6, revenueRangeIdx: 8, industry: ind, ownerDependencePct: 50 });
   near(b.multipleLow!, 2.73 * 0.75, 0.0001); near(b.multipleHigh!, 2.73 * 1.25, 0.0001);
   // No revenue at all: IBBA alone.
   const n = valueRange({ ebitda: 800000, industry: ind, ownerDependencePct: 50 });
   near(n.multipleLow!, 3.0 * 0.75, 0.0001); near(n.multipleHigh!, 3.0 * 1.25, 0.0001);
+});
+
+test("priorities heading counts the categories actually listed", () => {
+  // Two categories only (everything else N/A or unseen): the heading must not say 3.
+  const few = qs.filter((q) => q.category === "Legal & Risk" || q.category === "Marketing");
+  const a = Object.fromEntries(few.filter((q) => q.scored).map((q) => [q.ref, 0]));
+  const r = scoreAssessment(few, a);
+  assert.equal(r.priorities.list.length, 2);
+  assert.equal(r.priorities.heading, "Your top 2 priorities");
 });

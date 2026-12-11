@@ -114,7 +114,8 @@ export function priorities(qs: Question[], a: Answers, cats: CategoryResult[]) {
       lines: pick.map((s) => s.q.options[s.idx].priorityLine ?? ""),
     };
   });
-  const heading = list.length && list[0].pct < 2 / 3 ? "Your top 3 priorities" : "Where there's still room to tighten";
+  // The count follows the list, so fewer qualifying categories never read as "top 3" (docx v4, Ryan's page).
+  const heading = list.length && list[0].pct < 2 / 3 ? `Your top ${list.length} priorities` : "Where there's still room to tighten";
   return { heading, list };
 }
 
@@ -180,11 +181,12 @@ export function valueRange(i: ValueInputs): ValueResult {
   if (!i.ebitda || i.ebitda <= 0) return none("no EBITDA entered");
 
   const rng = i.revenueRangeIdx != null ? REVENUE_RANGES[i.revenueRangeIdx] : undefined;
-  // Only an entered revenue figure feeds the revenue cross-check.
-  const rev = i.revenueActual && i.revenueActual > 0 ? i.revenueActual : undefined;
-  // BizComps picks its bucket from the revenue entered, or the middle of the revenue range (docx, Section 4).
-  // "Over $50M" has no top, so its floor is used; any figure over $700K lands in the same bucket.
-  const salesForBizComps = rev ?? (rng ? (Number.isFinite(rng[1]) ? (rng[0] + rng[1]) / 2 : rng[0]) : undefined);
+  // Revenue for the BizComps bucket and the revenue cross-check: the figure entered, otherwise the middle
+  // of the revenue range (docx v4, Section 4). "Over $50M" has no top, so $60M is used, as on Ryan's page.
+  const rev = i.revenueActual && i.revenueActual > 0
+    ? i.revenueActual
+    : rng ? (Number.isFinite(rng[1]) ? (rng[0] + rng[1]) / 2 : 6e7) : undefined;
+  const salesForBizComps = rev;
   const revCeiling = i.revenueActual ?? rng?.[1];
   if (revCeiling != null && i.ebitda > revCeiling) return none("EBITDA is higher than revenue");
 
